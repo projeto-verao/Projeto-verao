@@ -2,7 +2,12 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/contexts/AuthContext";
 import { firestoreService, ReminderConfig } from "@/hooks/useFirebaseFirestore";
-import { useRecurringReminders } from "@/hooks/useLocalNotifications";
+import {
+  useRecurringReminders,
+  useNotificationPermission,
+  isNative,
+  isNotificationAvailable,
+} from "@/hooks/useLocalNotifications";
 import { geminiService } from "@/lib/gemini";
 import {
   Bell,
@@ -98,14 +103,22 @@ function migrateReminderConfig(config: ReminderConfig): ReminderConfig {
 
 function NotificationPermissionBanner() {
   const [permission, setPermission] = useState<NotificationPermission | "checking">("checking");
+  const { requestPermission, checkPermission } = useNotificationPermission();
 
   useEffect(() => {
-    if ("Notification" in window) {
+    if (isNative) {
+      // Nativo: verifica permissão via @capacitor/local-notifications
+      checkPermission().then((p) => {
+        if (p === "granted") setPermission("granted");
+        else if (p === "denied") setPermission("denied");
+        else setPermission("default");
+      });
+    } else if ("Notification" in window) {
       setPermission(Notification.permission);
     } else {
       setPermission("denied");
     }
-  }, []);
+  }, [checkPermission]);
 
   if (permission === "granted") return null;
   if (permission === "denied") {
@@ -125,10 +138,8 @@ function NotificationPermissionBanner() {
   return (
     <button
       onClick={async () => {
-        if ("Notification" in window) {
-          await Notification.requestPermission();
-          setPermission(Notification.permission);
-        }
+        const granted = await requestPermission();
+        setPermission(granted ? "granted" : "denied");
       }}
       className="bg-orange-50 border border-orange-200 rounded-2xl p-4 mb-6 flex items-center gap-3 w-full text-left hover:bg-orange-100 transition-colors"
     >
@@ -160,6 +171,7 @@ export default function Reminders() {
   const initialLoadDone = useRef(false);
   const hasScheduledOnOpen = useRef(false);
   const { scheduleNextReminder, rescheduleOnAppOpen } = useRecurringReminders();
+  const { requestPermission } = useNotificationPermission();
 
   const basicRemindersIds = ["water", "food_log", "training_remind"];
   const fitnessRemindersIds = ["water", "food_log", "protein", "calories", "training_remind", "weight", "evolution_photo"];
@@ -216,7 +228,7 @@ export default function Reminders() {
 
   // ── Reagendar lembretes ao abrir o app ────────────────────────────────────
   useEffect(() => {
-    if (reminders.length > 0 && !hasScheduledOnOpen.current && "serviceWorker" in navigator) {
+    if (reminders.length > 0 && !hasScheduledOnOpen.current && isNotificationAvailable) {
       hasScheduledOnOpen.current = true;
       rescheduleOnAppOpen(reminders)
         .then((count) => {
@@ -231,11 +243,13 @@ export default function Reminders() {
   }, [reminders, rescheduleOnAppOpen]);
 
   // ── Reagendar automaticamente após cada disparo (lembretes recorrentes) ───
-  // Causa raiz do bug 'every_x_hours não funciona': o SW dispara a notificação
-  // via setTimeout mas não agenda a próxima. O cliente precisa reagendar ao
-  // receber NOTIFICATION_DELIVERED. Sem isso, apenas a 1ª ocorrência dispara.
+  // Web/PWA: o SW dispara a notificação via setTimeout mas não agenda a próxima.
+  // O cliente precisa reagendar ao receber NOTIFICATION_DELIVERED.
+  // Nativo (Capacitor): esse mecanismo não é necessário — o hook nativo já
+  // agenda múltiplos slots por vez (7 dias), cobrindo a semana sem precisar
+  // que o app esteja aberto entre as notificações.
   useEffect(() => {
-    if (!('serviceWorker' in navigator)) return;
+    if (isNative || !('serviceWorker' in navigator)) return;
 
     const handleSwMessage = (event: MessageEvent) => {
       if (event.data?.type !== 'NOTIFICATION_DELIVERED') return;
@@ -315,16 +329,16 @@ export default function Reminders() {
   const handleToggle = async (id: string, enabled: boolean) => {
     if (!user) return;
     try {
-      if (enabled && "Notification" in window && Notification.permission === "default") {
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") {
-          toast.error("Permissão de notificação negada. Ative nas configurações do navegador.");
+      if (enabled) {
+        const granted = await requestPermission();
+        if (!granted) {
+          toast.error("Permissão de notificação negada. Ative nas configurações do dispositivo.");
           return;
         }
       }
       await firestoreService.updateReminder(user.uid, id, { enabled });
       const reminder = reminders.find((r) => r.id === id);
-      if (reminder && "serviceWorker" in navigator) {
+      if (reminder && isNotificationAvailable) {
         await scheduleNextReminder({ ...reminder, enabled });
       }
       toast.success(enabled ? "Lembrete ativado!" : "Lembrete desativado!");
@@ -338,7 +352,7 @@ export default function Reminders() {
     if (!user || !selectedReminder) return;
     try {
       await firestoreService.updateReminderConfig(user.uid, selectedReminder);
-      if (selectedReminder.enabled && "serviceWorker" in navigator) {
+      if (selectedReminder.enabled && isNotificationAvailable) {
         await scheduleNextReminder(selectedReminder);
       }
       setIsConfiguring(false);

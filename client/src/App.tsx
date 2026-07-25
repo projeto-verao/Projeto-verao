@@ -7,6 +7,10 @@ import { isOnboardingComplete } from "@/hooks/useFirebaseAuth";
 import { useEffect, useRef } from "react";
 import { firestoreService, ReminderConfig } from "@/hooks/useFirebaseFirestore";
 import { useRecurringReminders } from "@/hooks/useLocalNotifications";
+import { initCapacitor } from "@/lib/capacitorSetup";
+
+// Inicializar Capacitor (canal de notificações, status bar) — apenas no nativo
+initCapacitor().catch((err) => console.warn("[App] Capacitor init:", err));
 
 import Home from "@/pages/Home";
 import FirebaseLogin from "@/pages/FirebaseLogin";

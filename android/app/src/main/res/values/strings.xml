@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Projeto Verão</string>
+    <string name="title_activity_main">Projeto Verão</string>
+    <string name="package_name">com.projetoverao.app</string>
+    <string name="custom_url_scheme">com.projetoverao.app</string>
+</resources>

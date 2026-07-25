@@ -8,6 +8,7 @@ import "./index.css";
 import { AuthProvider } from "./contexts/AuthContext";
 import { messaging } from "./lib/firebase";
 import { getToken, onMessage } from "firebase/messaging";
+import { isNative } from "./hooks/useLocalNotifications";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -123,8 +124,11 @@ function setupForegroundMessaging() {
 }
 
 // ─── Service Worker Registration ────────────────────────────────────────────
+// No Capacitor nativo, o SW não é registrado — as notificações locais são
+// gerenciadas pelo @capacitor/local-notifications e o caching pelo WebView.
+// No web/PWA, o SW continua funcionando normalmente.
 
-if ('serviceWorker' in navigator) {
+if (!isNative && 'serviceWorker' in navigator) {
   // ─── Reload inteligente quando novo SW assume o controle ────────────────────
   // Problema original: reload imediato no controllerchange interrompia
   // createUserWithEmailAndPassword() em andamento no PWA instalado, pois o
