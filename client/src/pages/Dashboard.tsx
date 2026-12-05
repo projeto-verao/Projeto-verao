@@ -155,6 +155,18 @@ export default function Dashboard() {
 
   // ── Foto do quadradinho do dia, conforme o foco do treino ──────────────────
   const getDayCoverImage = (day: import("@/hooks/useFirebaseFirestore").StoredWorkoutDay): string => {
+    // Fotos online (Unsplash) por grupo muscular — o app carrega da internet,
+    // sem depender de arquivos locais (que não entram no APK via repositório).
+    const DAY_COVER_URLS: Record<string, string> = {
+      peito: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=400&fit=crop&q=80&auto=format',
+      costas: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=400&h=400&fit=crop&q=80&auto=format',
+      pernas: 'https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=400&h=400&fit=crop&q=80&auto=format',
+      ombros: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=400&h=400&fit=crop&q=80&auto=format',
+      bracos: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&h=400&fit=crop&q=80&auto=format',
+      abdomen: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=400&fit=crop&q=80&auto=format',
+      cardio: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=400&h=400&fit=crop&q=80&auto=format',
+      corpo: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop&q=80&auto=format',
+    };
     const pick = (text: string): string | null => {
       if (/perna|leg|agach|quadrícep|panturr|glút|posterior|stiff/.test(text)) return 'pernas';
       if (/peit|supino|crucif|chest/.test(text)) return 'peito';
@@ -166,9 +178,9 @@ export default function Dashboard() {
       return null;
     };
     const fromTitle = pick((day.title || '').toLowerCase());
-    if (fromTitle) return `/treinos/${fromTitle}.jpg`;
+    if (fromTitle) return DAY_COVER_URLS[fromTitle];
     const allText = [day.title, ...day.exercises.map(e => e.name)].join(' ').toLowerCase();
-    return `/treinos/${pick(allText) ?? 'corpo'}.jpg`;
+    return DAY_COVER_URLS[pick(allText) ?? 'corpo'];
   };
 
   // ── Gerar exercícios em casa baseado no grupo muscular do treino ────────────
