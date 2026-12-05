@@ -113,7 +113,7 @@ const MOCK_WORKOUT_RESPONSE = {
 
 describe("Workout Generation with Gemini 2.5 Flash", () => {
   describe("2.1 Geração de Treino com Sucesso", () => {
-    it("deve gerar treino válido com Gemini", async () => {
+    it("deve gerar treino válido com Gemini", { timeout: 60000 }, async () => {
       console.log("\n[Test 2.1.1] Chamando Gemini para gerar treino...");
 
       const prompt = `Você é um personal trainer especializado. Crie um plano de treino completo e personalizado em português para o seguinte perfil:
@@ -216,9 +216,9 @@ Regras:
         console.error("[Test 2.1.1] ❌ Erro ao gerar treino:", error);
         throw error;
       }
-    }, { timeout: 60000 });
+    });
 
-    it("deve salvar treino no Firestore com sucesso", async () => {
+    it("deve salvar treino no Firestore com sucesso", { timeout: 30000 }, async () => {
       console.log("\n[Test 2.1.2] Salvando treino no Firestore...");
 
       const workoutData = {
@@ -240,11 +240,11 @@ Regras:
         console.error("[Test 2.1.2] ❌ Erro ao salvar treino:", error);
         throw error;
       }
-    }, { timeout: 30000 });
+    });
   });
 
   describe("2.2 Gerar Treino Novamente (Generate Again)", () => {
-    it("deve marcar treino anterior como inativo ao gerar novo", async () => {
+    it("deve marcar treino anterior como inativo ao gerar novo", { timeout: 30000 }, async () => {
       console.log("\n[Test 2.2.1] Testando 'Generate Again'...");
 
       // Simular primeiro treino
@@ -282,9 +282,9 @@ Regras:
       expect(activeWorkout.data?.isActive).toBe(true);
 
       console.log("[Test 2.2.1] ✅ 'Generate Again' funcionando corretamente!");
-    }, { timeout: 30000 });
+    });
 
-    it("deve gerar 5 treinos consecutivos com sucesso", async () => {
+    it("deve gerar 5 treinos consecutivos com sucesso", { timeout: 60000 }, async () => {
       console.log("\n[Test 2.2.2] Teste de estresse: 5 gerações consecutivas...");
 
       const workoutIds: string[] = [];
@@ -319,11 +319,11 @@ Regras:
       expect(activeWorkout.data?.id).toBe(workoutIds[4]);
 
       console.log("[Test 2.2.2] ✅ Teste de estresse passou!");
-    }, { timeout: 60000 });
+    });
   });
 
   describe("2.3 Tratamento de Erros", () => {
-    it("deve retornar erro se userId estiver vazio", async () => {
+    it("deve retornar erro se userId estiver vazio", { timeout: 30000 }, async () => {
       console.log("\n[Test 2.3.1] Testando validação de userId vazio...");
 
       const result = await firebaseDb.saveWorkoutToFirestore("", {
@@ -392,7 +392,7 @@ Regras:
       // Se houver retries, o campo retries será > 0
       console.log(`[Test 2.4.1] Retries necessárias: ${result.retries || 0}`);
       console.log("[Test 2.4.1] ✅ Retry logic funcionando!");
-    }, { timeout: 30000 });
+    });
   });
 });
 
