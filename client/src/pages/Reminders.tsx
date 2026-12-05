@@ -47,8 +47,8 @@ const REMINDER_TYPES = [
   { id: "protein",        title: "Meta de proteínas",       description: "Garanta o aporte proteico diário",          icon: Beef,          color: "text-amber-700",   repetitionType: "every_x_hours" as const, time: "18:00", timeStart: "08:00", timeEnd: "21:00", intervalHours: 4,  daysOfWeek: [1, 2, 3, 4, 5],       sound: true, vibration: true, repeatUntilDone: false },
   { id: "training_remind",title: "Lembrete de treino",      description: "Hora de ir para a academia",                icon: Dumbbell,      color: "text-slate-700",   repetitionType: "once_a_day"   as const, time: "17:00", timeStart: "17:00", timeEnd: "20:00", intervalHours: 2,  daysOfWeek: [1, 2, 3, 4, 5],       sound: true, vibration: true, repeatUntilDone: false },
   { id: "sleep",          title: "Hora de dormir",          description: "Mantenha a higiene do sono",                icon: Moon,          color: "text-indigo-600",  repetitionType: "once_a_day"   as const, time: "22:00", timeStart: "22:00", timeEnd: "23:00", intervalHours: 2,  daysOfWeek: [0, 1, 2, 3, 4, 5, 6], sound: true, vibration: true, repeatUntilDone: false },
-  { id: "weight",         title: "Registrar peso",          description: "Acompanhe sua evolução na balança",         icon: Scale,         color: "text-gray-600",    repetitionType: "once_a_day"   as const, time: "07:00", timeStart: "07:00", timeEnd: "08:00", intervalHours: 2,  daysOfWeek: [0, 1, 2, 3, 4, 5, 6], sound: true, vibration: true, repeatUntilDone: false },
-  { id: "evolution_photo",title: "Foto de evolução",        description: "Registre seu progresso visual",             icon: Camera,        color: "text-purple-500",  repetitionType: "once_a_day"   as const, time: "09:00", timeStart: "09:00", timeEnd: "10:00", intervalHours: 2,  daysOfWeek: [0],                    sound: true, vibration: true, repeatUntilDone: false },
+  { id: "weight",         title: "Pesagem semanal",         description: "Pese-se e registre o peso + foto de evolução", icon: Scale,      color: "text-gray-600",    repetitionType: "once_a_day"   as const, time: "08:00", timeStart: "08:00", timeEnd: "09:00", intervalHours: 2,  daysOfWeek: [1],                    sound: true, vibration: true, repeatUntilDone: false },
+  { id: "evolution_photo",title: "Foto de evolução",        description: "Tire a foto da semana junto com a pesagem", icon: Camera,        color: "text-purple-500",  repetitionType: "once_a_day"   as const, time: "08:00", timeStart: "08:00", timeEnd: "09:00", intervalHours: 2,  daysOfWeek: [1],                    sound: true, vibration: true, repeatUntilDone: false },
   { id: "measurements",   title: "Atualizar medidas",       description: "Mantenha suas medidas em dia",              icon: Ruler,         color: "text-blue-600",    repetitionType: "once_a_day"   as const, time: "09:00", timeStart: "09:00", timeEnd: "10:00", intervalHours: 2,  daysOfWeek: [0],                    sound: true, vibration: true, repeatUntilDone: false },
   { id: "supplements",    title: "Suplementos",             description: "Não esqueça de tomar sua suplementação",   icon: Pill,          color: "text-cyan-500",    repetitionType: "every_x_hours" as const, time: "09:00", timeStart: "09:00", timeEnd: "21:00", intervalHours: 4,  daysOfWeek: [1, 2, 3, 4, 5],       sound: true, vibration: true, repeatUntilDone: false },
   { id: "training_log",   title: "Registrar treino",        description: "Anote as cargas e repetições",              icon: CheckCircle2,  color: "text-emerald-600", repetitionType: "once_a_day"   as const, time: "19:00", timeStart: "19:00", timeEnd: "21:00", intervalHours: 2,  daysOfWeek: [1, 3, 5],              sound: true, vibration: true, repeatUntilDone: false },
@@ -67,6 +67,16 @@ const DAYS_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
  */
 function migrateReminderConfig(config: ReminderConfig): ReminderConfig {
   const { repetitionType, daysOfWeek } = config;
+
+  // Ritual semanal de pesagem + foto: configurações ainda no padrão antigo
+  // (peso diário 07:00 / foto domingo 09:00) viram segunda às 08:00.
+  // Se o usuário personalizou dia ou horário, não mexemos.
+  if (config.id === "weight" && config.time === "07:00" && config.daysOfWeek?.length === 7) {
+    return { ...config, title: "Pesagem semanal", description: "Pese-se e registre o peso + foto de evolução", time: "08:00", timeStart: "08:00", timeEnd: "09:00", daysOfWeek: [1] };
+  }
+  if (config.id === "evolution_photo" && config.time === "09:00" && config.daysOfWeek?.length === 1 && config.daysOfWeek[0] === 0) {
+    return { ...config, description: "Tire a foto da semana junto com a pesagem", time: "08:00", timeStart: "08:00", timeEnd: "09:00", daysOfWeek: [1] };
+  }
 
   // Já no novo formato
   if (repetitionType === "once_a_day" || repetitionType === "every_x_hours") {
@@ -213,7 +223,8 @@ export default function Reminders() {
         // Migrar automaticamente configs no formato antigo
         const migrated = configs.map(migrateReminderConfig);
         const needsSave = migrated.some(
-          (m, i) => m.repetitionType !== configs[i].repetitionType || !configs[i].daysOfWeek?.length
+          (m, i) => m.repetitionType !== configs[i].repetitionType || !configs[i].daysOfWeek?.length ||
+            m.time !== configs[i].time || JSON.stringify(m.daysOfWeek) !== JSON.stringify(configs[i].daysOfWeek)
         );
         if (needsSave) {
           firestoreService.saveAllReminders(user.uid, migrated);
