@@ -7,6 +7,7 @@ import { isOnboardingComplete } from "@/hooks/useFirebaseAuth";
 import { useEffect, useRef } from "react";
 import { firestoreService, ReminderConfig } from "@/hooks/useFirebaseFirestore";
 import { useRecurringReminders } from "@/hooks/useLocalNotifications";
+import OfflineBanner from "@/components/OfflineBanner";
 import { initCapacitor } from "@/lib/capacitorSetup";
 
 // Inicializar Capacitor (canal de notificações, status bar) — apenas no nativo
@@ -160,6 +161,8 @@ export default function App() {
       <ErrorBoundary>
         {/* Reagendamento global: ativo independente da rota atual */}
         <GlobalReminderScheduler />
+        {/* Aviso de offline/sincronização, visível em qualquer tela */}
+        <OfflineBanner />
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/login" component={FirebaseLogin} />

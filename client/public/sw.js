@@ -1,4 +1,4 @@
-// ─── Projeto Verão – Service Worker v5.0 ──────────────────────────────────────
+// ─── Projeto Verão – Service Worker v6.0 ──────────────────────────────────────
 // Suporte: FCM Push (nativo Android) + Notificações Locais + Agendamento
 // 
 // FCM Push: Recebe notificações nativas do Android via Google Play Services
@@ -14,7 +14,11 @@
 // - Assets estáticos versionados (JS/CSS/imagens com hash do build): cache-first,
 //   pois o nome do arquivo muda a cada build e não há risco de servir conteúdo velho.
 
-const CACHE_NAME = 'projeto-verao-v5';
+const CACHE_NAME = 'projeto-verao-v6';
+
+// Hosts de imagens do app cacheadas em runtime (fotos dos treinos e fotos
+// de evolução), para abrirem offline depois da primeira exibição.
+const IMAGE_HOSTS = ['images.unsplash.com', 'res.cloudinary.com'];
 
 // ── Caching ──────────────────────────────────────────────────────────────────
 
@@ -61,6 +65,28 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches.match(request).then((cached) => cached || caches.match('/index.html'))
         )
+    );
+    return;
+  }
+
+  // Imagens externas do app: cache-first com atualização em segundo plano
+  // (stale-while-revalidate) — abrem offline após a primeira exibição.
+  let isAppImage = false;
+  try { isAppImage = IMAGE_HOSTS.includes(new URL(request.url).hostname); } catch (e) { /* URL inválida: segue o fluxo normal */ }
+  if (isAppImage) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const network = fetch(request)
+          .then((resp) => {
+            if (resp && (resp.ok || resp.type === 'opaque')) {
+              const clone = resp.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            }
+            return resp;
+          })
+          .catch(() => cached);
+        return cached || network;
+      })
     );
     return;
   }
