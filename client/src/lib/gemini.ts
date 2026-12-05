@@ -144,6 +144,31 @@ function extractJson(text: string): any {
   }
 }
 
+/**
+ * Gera uma resposta da IA já convertida de JSON, com uma nova tentativa de
+ * geração se a primeira resposta vier truncada ou em formato inválido.
+ * Evita que uma resposta malformada ocasional do modelo vire erro para o usuário.
+ */
+async function callGeminiJson<T = any>(
+  generate: () => Promise<string>
+): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const text = await generate();
+    try {
+      return extractJson(text) as T;
+    } catch (e) {
+      lastError = e;
+      console.warn(
+        `[Gemini] Resposta JSON inválida (tentativa ${attempt + 1}/2). Tentando gerar novamente...`
+      );
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("A IA retornou um formato inesperado. Tente novamente.");
+}
+
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
 export interface GeneratedExercise {
@@ -273,13 +298,13 @@ Regras:
 4. Cada dia deve ter entre 5 e 8 exercícios.
 5. Respeite as restrições físicas e preferências informadas.`;
 
-    const text = await callGemini(
-      [{ role: "user", parts: [{ text: prompt }] }],
-      "Você é um personal trainer especializado em criar planos de treino personalizados em formato JSON. Responda sempre em português do Brasil.",
-      true
+    const parsed = await callGeminiJson<GeneratedWorkout>(() =>
+      callGemini(
+        [{ role: "user", parts: [{ text: prompt }] }],
+        "Você é um personal trainer especializado em criar planos de treino personalizados em formato JSON. Responda sempre em português do Brasil.",
+        true
+      )
     );
-
-    const parsed = extractJson(text) as GeneratedWorkout;
     if (!parsed.title || !Array.isArray(parsed.days) || parsed.days.length === 0) {
       throw new Error("A IA retornou um treino incompleto. Tente novamente.");
     }
@@ -318,9 +343,9 @@ Regras:
           },
         ],
         "Você é um especialista em validação de imagens para fitness.",
-        false // sem histórico
+        true
       );
-      const json = JSON.parse(text);
+      const json = extractJson(text);
       return { isValid: !!json.isValid, reason: json.reason };
     } catch (e) {
       console.error("Erro na validação de imagem:", e);
@@ -368,21 +393,21 @@ Regras:
 			4. Se não tiver confiança total mas for uma pessoa, forneça uma estimativa aproximada baseada em padrões anatômicos.
 			5. A 'detailedAnalysis' deve ser motivadora e profissional.`;
 
-    const text = await callGemini(
-      [
-        {
-          role: "user",
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: mimeType, data: base64 } },
-          ],
-        },
-      ],
-      "Você é um especialista em avaliação física. Seja objetivo, profissional e respeitoso. Responda em português do Brasil.",
-      true
+    return callGeminiJson<BodyAnalysis>(() =>
+      callGemini(
+        [
+          {
+            role: "user",
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: mimeType, data: base64 } },
+            ],
+          },
+        ],
+        "Você é um especialista em avaliação física. Seja objetivo, profissional e respeitoso. Responda em português do Brasil.",
+        true
+      )
     );
-
-    return extractJson(text) as BodyAnalysis;
   },
 
   /**
@@ -417,13 +442,9 @@ Sua resposta deve ser SEMPRE um JSON no seguinte formato:
       parts: [{ text: m.content }],
     }));
 
-    const text = await callGemini(
-      contents,
-      systemPrompt,
-      true
+    const parsed = await callGeminiJson(() =>
+      callGemini(contents, systemPrompt, true)
     );
-
-    const parsed = extractJson(text);
     return {
       reply: parsed.reply || "Desculpe, tive um problema ao processar sua resposta.",
       updatedWorkout: parsed.updatedWorkout || undefined,
@@ -467,13 +488,13 @@ Sua resposta deve ser SEMPRE um JSON no seguinte formato:
       parts.push({ inline_data: { mime_type: mimeType, data: base64 } });
     }
 
-    const text = await callGemini(
-      [{ role: "user", parts }],
-      "Você é um nutricionista digital especializado em estimar macros de fotos e descrições de pratos.",
-      true
+    return callGeminiJson(() =>
+      callGemini(
+        [{ role: "user", parts }],
+        "Você é um nutricionista digital especializado em estimar macros de fotos e descrições de pratos.",
+        true
+      )
     );
-
-    return extractJson(text);
   },
 
   /**
@@ -504,13 +525,13 @@ Responda APENAS com JSON válido nesta estrutura:
   "detailedPlan": "Plano detalhado em Markdown com seções. Use ## para títulos e - para listas. Inclua: 1) Análise do perfil (objetivo + nível), 2) Lembretes prioritários para este perfil (quais ativar e por quê), 3) Horários ideais recomendados para cada lembrete, 4) Dicas específicas para atingir o objetivo '${objetivo}'. Seja específico e personalizado, não genérico."
 }`;
 
-    const text = await callGemini(
-      [{ role: "user", parts: [{ text: prompt }] }],
-      "Você é um coach fitness especializado em rotinas personalizadas. Responda em português do Brasil.",
-      true
+    const parsed = await callGeminiJson(() =>
+      callGemini(
+        [{ role: "user", parts: [{ text: prompt }] }],
+        "Você é um coach fitness especializado em rotinas personalizadas. Responda em português do Brasil.",
+        true
+      )
     );
-
-    const parsed = extractJson(text);
     return {
       suggestion: parsed.suggestion || `Com base no seu perfil de ${nivel.toLowerCase()} com foco em ${objetivo.toLowerCase()}, recomendo ativar os lembretes mais alinhados ao seu objetivo esta semana.`,
       detailedPlan: parsed.detailedPlan || "Carregando plano personalizado...",

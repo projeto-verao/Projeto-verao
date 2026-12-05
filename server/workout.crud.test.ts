@@ -10,6 +10,10 @@
 
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import * as firebaseDb from "./_core/firebaseDb";
+// Testes de integração: exigem credenciais reais (Firebase/Gemini).
+// Sem elas, são pulados (ex.: CI sem segredos) em vez de falharem.
+const hasFirebaseCreds = Boolean(process.env.GOOGLE_APPLICATION_CREDENTIALS);
+
 
 // ─── Mocks ───────────────────────────────────────────────────────────────────
 
@@ -67,7 +71,7 @@ const MOCK_WORKOUT_V2 = {
 
 // ─── Testes ──────────────────────────────────────────────────────────────────
 
-describe("Workout CRUD Operations", () => {
+describe.skipIf(!hasFirebaseCreds)("Workout CRUD Operations", () => {
   let workoutId1: string;
   let workoutId2: string;
 

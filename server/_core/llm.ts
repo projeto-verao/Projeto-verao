@@ -399,6 +399,17 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
       },
     };
 
+    // Se o chamador pediu resposta em JSON, força o modo JSON do Gemini
+    // para reduzir respostas em texto livre ou JSON truncado/malformado.
+    const requestedFormat = responseFormat || response_format;
+    const wantsJson =
+      requestedFormat?.type === "json_object" ||
+      requestedFormat?.type === "json_schema" ||
+      Boolean(outputSchema || output_schema);
+    if (wantsJson) {
+      payload.generationConfig.responseMimeType = "application/json";
+    }
+
     if (systemMessage) {
       payload.system_instruction = {
         parts: [

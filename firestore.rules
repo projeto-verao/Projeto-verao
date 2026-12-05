@@ -78,8 +78,10 @@ service cloud.firestore {
     match /exerciseVideos/{exerciseId} {
       // Leitura pública para todos os usuários autenticados
       allow read: if isAuthenticated();
-      // Escrita permitida para usuários autenticados (IA ou usuários dando feedback)
-      allow write: if isAuthenticated();
+      // Criação/atualização permitida para usuários autenticados (cache de vídeos da IA)
+      allow create, update: if isAuthenticated();
+      // Exclusão não é usada pelo app e fica bloqueada para proteger a biblioteca
+      allow delete: if false;
       
       match /feedback/{userId} {
         allow read, write: if isOwner(userId);

@@ -13,6 +13,11 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { invokeLLM } from "./_core/llm";
 import * as firebaseDb from "./_core/firebaseDb";
 import { createWorkout, getActiveWorkout, getUserWorkouts } from "./db";
+// Testes de integração: exigem credenciais reais (Firebase/Gemini).
+// Sem elas, são pulados (ex.: CI sem segredos) em vez de falharem.
+const hasFirebaseCreds = Boolean(process.env.GOOGLE_APPLICATION_CREDENTIALS);
+const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY);
+
 
 // ─── Mocks ───────────────────────────────────────────────────────────────────
 
@@ -113,7 +118,7 @@ const MOCK_WORKOUT_RESPONSE = {
 
 describe("Workout Generation with Gemini 2.5 Flash", () => {
   describe("2.1 Geração de Treino com Sucesso", () => {
-    it("deve gerar treino válido com Gemini", { timeout: 60000 }, async () => {
+    it.skipIf(!hasGeminiKey)("deve gerar treino válido com Gemini", { timeout: 60000 }, async () => {
       console.log("\n[Test 2.1.1] Chamando Gemini para gerar treino...");
 
       const prompt = `Você é um personal trainer especializado. Crie um plano de treino completo e personalizado em português para o seguinte perfil:
@@ -218,7 +223,7 @@ Regras:
       }
     });
 
-    it("deve salvar treino no Firestore com sucesso", { timeout: 30000 }, async () => {
+    it.skipIf(!hasFirebaseCreds)("deve salvar treino no Firestore com sucesso", { timeout: 30000 }, async () => {
       console.log("\n[Test 2.1.2] Salvando treino no Firestore...");
 
       const workoutData = {
@@ -244,7 +249,7 @@ Regras:
   });
 
   describe("2.2 Gerar Treino Novamente (Generate Again)", () => {
-    it("deve marcar treino anterior como inativo ao gerar novo", { timeout: 30000 }, async () => {
+    it.skipIf(!hasFirebaseCreds)("deve marcar treino anterior como inativo ao gerar novo", { timeout: 30000 }, async () => {
       console.log("\n[Test 2.2.1] Testando 'Generate Again'...");
 
       // Simular primeiro treino
@@ -284,7 +289,7 @@ Regras:
       console.log("[Test 2.2.1] ✅ 'Generate Again' funcionando corretamente!");
     });
 
-    it("deve gerar 5 treinos consecutivos com sucesso", { timeout: 60000 }, async () => {
+    it.skipIf(!hasFirebaseCreds)("deve gerar 5 treinos consecutivos com sucesso", { timeout: 60000 }, async () => {
       console.log("\n[Test 2.2.2] Teste de estresse: 5 gerações consecutivas...");
 
       const workoutIds: string[] = [];
@@ -376,7 +381,7 @@ Regras:
   });
 
   describe("2.4 Retry Logic", () => {
-    it("deve tentar novamente em caso de erro retentável", async () => {
+    it.skipIf(!hasFirebaseCreds)("deve tentar novamente em caso de erro retentável", async () => {
       console.log("\n[Test 2.4.1] Testando retry logic...");
 
       // Este teste valida que a retry logic está funcionando
