@@ -13,8 +13,7 @@ if [ -f .env.production ]; then
   done < .env.production
   echo "Loaded .env.production (existing env vars / secrets take precedence)"
 else
-  echo "ERROR: .env.production not found!" >&2
-  exit 1
+  echo "AVISO: .env.production não encontrado — usando apenas as variáveis já definidas no ambiente (ex.: segredos do CI)."
 fi
 
 # Build frontend with env vars available
