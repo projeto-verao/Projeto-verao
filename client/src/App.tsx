@@ -1,1 +1,209 @@
-aW1wb3J0IHsgU3dpdGNoLCBSb3V0ZSwgdXNlTG9jYXRpb24gfSBmcm9tICJ3b3V0ZXIiOwppbXBvcnQgeyBUb2FzdGVyIH0gZnJvbSAic29ubmVyIjsKaW1wb3J0IHsgVGhlbWVQcm92aWRlciwgdXNlVGhlbWUgfSBmcm9tICJAL2NvbnRleHRzL1RoZW1lQ29udGV4dCI7CmltcG9ydCBFcnJvckJvdW5kYXJ5IGZyb20gIkAvY29tcG9uZW50cy9FcnJvckJvdW5kYXJ5IjsKaW1wb3J0IHsgdXNlQXV0aCB9IGZyb20gIkAvY29udGV4dHMvQXV0aENvbnRleHQiOwppbXBvcnQgeyBpc09uYm9hcmRpbmdDb21wbGV0ZSB9IGZyb20gIkAvaG9va3MvdXNlRmlyZWJhc2VBdXRoIjsKaW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VSZWYgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IGZpcmVzdG9yZVNlcnZpY2UsIFJlbWluZGVyQ29uZmlnIH0gZnJvbSAiQC9ob29rcy91c2VGaXJlYmFzZUZpcmVzdG9yZSI7CmltcG9ydCB7IHVzZVJlY3VycmluZ1JlbWluZGVycyB9IGZyb20gIkAvaG9va3MvdXNlTG9jYWxOb3RpZmljYXRpb25zIjsKaW1wb3J0IHsgaW5pdENhcGFjaXRvciB9IGZyb20gIkAvbGliL2NhcGFjaXRvclNldHVwIjsKCi8vIEluaWNpYWxpemFyIENhcGFjaXRvciAoY2FuYWwgZGUgbm90aWZpY2HDp8O1ZXMsIHN0YXR1cyBiYXIpIOKAlCBhcGVuYXMgbm8gbmF0aXZvCmluaXRDYXBhY2l0b3IoKS5jYXRjaCgoZXJyKSA9PiBjb25zb2xlLndhcm4oIltBcHBdIENhcGFjaXRvciBpbml0OiIsIGVycikpOwoKaW1wb3J0IEhvbWUgZnJvbSAiQC9wYWdlcy9Ib21lIjsKaW1wb3J0IEZpcmViYXNlTG9naW4gZnJvbSAiQC9wYWdlcy9GaXJlYmFzZUxvZ2luIjsKaW1wb3J0IFdlbGNvbWUgZnJvbSAiQC9wYWdlcy9XZWxjb21lIjsKaW1wb3J0IE9uYm9hcmRpbmcgZnJvbSAiQC9wYWdlcy9PbmJvYXJkaW5nIjsKaW1wb3J0IFByb2Nlc3NpbmcgZnJvbSAiQC9wYWdlcy9Qcm9jZXNzaW5nIjsKaW1wb3J0IERhc2hib2FyZCBmcm9tICJAL3BhZ2VzL0Rhc2hib2FyZCI7CmltcG9ydCBJQVRyYWluZXIgZnJvbSAiQC9wYWdlcy9JQVRyYWluZXIiOwppbXBvcnQgTnV0cml0aW9uIGZyb20gIkAvcGFnZXMvTnV0cml0aW9uIjsKaW1wb3J0IEdvYWxzIGZyb20gIkAvcGFnZXMvR29hbHMiOwppbXBvcnQgSGlzdG9yeSBmcm9tICJAL3BhZ2VzL0hpc3RvcnkiOwppbXBvcnQgRXZvbHV0aW9uIGZyb20gIkAvcGFnZXMvRXZvbHV0aW9uIjsKaW1wb3J0IFByb2ZpbGUgZnJvbSAiQC9wYWdlcy9Qcm9maWxlIjsKaW1wb3J0IFJlbWluZGVycyBmcm9tICJAL3BhZ2VzL1JlbWluZGVycyI7CmltcG9ydCBOb3RGb3VuZCBmcm9tICJAL3BhZ2VzL05vdEZvdW5kIjsKaW1wb3J0IExvZ291dCBmcm9tICJAL3BhZ2VzL0xvZ291dCI7CgovLyDilIDilIDilIAgQ29tcG9uZW50ZSBwYXJhIFByb3Rlw6fDo28gZGUgUm90YXMgZSBSZWRpcmVjaW9uYW1lbnRvIEludGVsaWdlbnRlIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgApmdW5jdGlvbiBBdXRoR3VhcmQoeyBjaGlsZHJlbiwgcmVxdWlyZU9uYm9hcmRpbmcgPSB0cnVlIH06IHsgY2hpbGRyZW46IFJlYWN0LlJlYWN0Tm9kZSwgcmVxdWlyZU9uYm9hcmRpbmc/OiBib29sZWFuIH0pIHsKICBjb25zdCB7IGlzQXV0aGVudGljYXRlZCwgbG9hZGluZywgcHJvZmlsZSB9ID0gdXNlQXV0aCgpOwogIGNvbnN0IFssIG5hdmlnYXRlXSA9IHVzZUxvY2F0aW9uKCk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAobG9hZGluZykgcmV0dXJuOwogICAgCiAgICBpZiAoIWlzQXV0aGVudGljYXRlZCkgewogICAgICBuYXZpZ2F0ZSgiL2xvZ2luIik7CiAgICB9IGVsc2UgaWYgKHJlcXVpcmVPbmJvYXJkaW5nICYmICFpc09uYm9hcmRpbmdDb21wbGV0ZShwcm9maWxlKSkgewogICAgICAvLyBTZSBlc3TDoSBsb2dhZG8gbWFzIG7Do28gdGVybWlub3UgbyBjYWRhc3RybywgdmFpIHBhcmEgb25ib2FyZGluZwogICAgICBuYXZpZ2F0ZSgiL29uYm9hcmRpbmciKTsKICAgIH0gZWxzZSBpZiAoIXJlcXVpcmVPbmJvYXJkaW5nICYmIGlzT25ib2FyZGluZ0NvbXBsZXRlKHByb2ZpbGUpKSB7CiAgICAgIC8vIFNlIGrDoSB0ZXJtaW5vdSBvIGNhZGFzdHJvIGUgdGVudGEgYWNlc3NhciBvbmJvYXJkaW5nL3dlbGNvbWUsIHZhaSBwYXJhIGRhc2hib2FyZAogICAgICBuYXZpZ2F0ZSgiL2Rhc2hib2FyZCIpOwogICAgfQogIH0sIFtpc0F1dGhlbnRpY2F0ZWQsIGxvYWRpbmcsIHByb2ZpbGUsIG5hdmlnYXRlLCByZXF1aXJlT25ib2FyZGluZ10pOwoKICBpZiAobG9hZGluZykgcmV0dXJuIG51bGw7CiAgcmV0dXJuIDw+e2NoaWxkcmVufTwvPjsKfQoKLy8g4pSA4pSA4pSAIFJlYWdlbmRhbWVudG8gR2xvYmFsIGRlIExlbWJyZXRlcyDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKLy8gQ09SUkXDh8ODTyBCVUcgMzogcmVzY2hlZHVsZU9uQXBwT3BlbiBlcmEgY2hhbWFkbyBhcGVuYXMgbmEgdGVsYSAvcmVtaW5kZXJzLgovLyBTZSBvIHVzdcOhcmlvIGFicmlzc2UgRGFzaGJvYXJkLCBUcmVpbm9zLCBJQSBvdSBxdWFscXVlciBvdXRyYSB0ZWxhLCBvcwovLyBsZW1icmV0ZXMgbsOjbyBlcmFtIHJlYWdlbmRhZG9zIGFww7NzIG8gU2VydmljZSBXb3JrZXIgc2VyIGVuY2VycmFkbyBwZWxvIEFuZHJvaWQuCi8vCi8vIEVzdGUgY29tcG9uZW50ZSBnYXJhbnRlIHF1ZSBvIHJlYWdlbmRhbWVudG8gb2NvcnJhIHNlbXByZSBxdWUgbyB1c3XDoXJpbwovLyBlc3RpdmVyIGF1dGVudGljYWRvLCBpbmRlcGVuZGVudGVtZW50ZSBkZSBxdWFsIHRlbGEgZXN0w6EgYWJlcnRhLgovLyBUYW1iw6ltIHJlZ2lzdHJhIG8gbGlzdGVuZXIgZ2xvYmFsIGRlIE5PVElGSUNBVElPTl9ERUxJVkVSRUQsIHJlc29sdmVuZG8KLy8gbyBCVUcgNSAoYXBlbmFzIGEgdGVsYSBMZW1icmV0ZXMgcmVjZWJpYSBvIGV2ZW50byBlIHJlYWdlbmRhdmEpLgpmdW5jdGlvbiBHbG9iYWxSZW1pbmRlclNjaGVkdWxlcigpIHsKICBjb25zdCB7IHVzZXIsIGlzQXV0aGVudGljYXRlZCB9ID0gdXNlQXV0aCgpOwogIGNvbnN0IHsgc2NoZWR1bGVOZXh0UmVtaW5kZXIsIHJlc2NoZWR1bGVPbkFwcE9wZW4gfSA9IHVzZVJlY3VycmluZ1JlbWluZGVycygpOwogIGNvbnN0IGhhc1NjaGVkdWxlZFJlZiA9IHVzZVJlZihmYWxzZSk7CgogIC8vIFJlYWdlbmRhciBhbyBhdXRlbnRpY2FyIOKAlCB1bWEgdmV6IHBvciBzZXNzw6NvLCBxdWFscXVlciBxdWUgc2VqYSBhIHRlbGEgaW5pY2lhbAogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAoIWlzQXV0aGVudGljYXRlZCB8fCAhdXNlciB8fCBoYXNTY2hlZHVsZWRSZWYuY3VycmVudCkgcmV0dXJuOwogICAgaWYgKCEoJ3NlcnZpY2VXb3JrZXInIGluIG5hdmlnYXRvcikpIHJldHVybjsKCiAgICBoYXNTY2hlZHVsZWRSZWYuY3VycmVudCA9IHRydWU7CgogICAgZmlyZXN0b3JlU2VydmljZS5nZXRSZW1pbmRlckNvbmZpZ3ModXNlci51aWQpCiAgICAgIC50aGVuKChyZW1pbmRlcnM6IFJlbWluZGVyQ29uZmlnW10pID0+IHsKICAgICAgICBjb25zdCBhY3RpdmUgPSByZW1pbmRlcnMuZmlsdGVyKChyKSA9PiByLmVuYWJsZWQpOwogICAgICAgIGlmIChhY3RpdmUubGVuZ3RoID09PSAwKSByZXR1cm4gUHJvbWlzZS5yZXNvbHZlKDApOwogICAgICAgIHJldHVybiByZXNjaGVkdWxlT25BcHBPcGVuKGFjdGl2ZSk7CiAgICAgIH0pCiAgICAgIC50aGVuKChjb3VudCkgPT4gewogICAgICAgIGlmICh0eXBlb2YgY291bnQgPT09ICdudW1iZXInICYmIGNvdW50ID4gMCkgewogICAgICAgICAgY29uc29sZS5sb2coYFtHbG9iYWxTY2hlZHVsZXJdICR7Y291bnR9IGxlbWJyZXRlKHMpIHJlYWdlbmRhZG8ocykgYW8gYWJyaXIgbyBhcHBgKTsKICAgICAgICB9CiAgICAgIH0pCiAgICAgIC5jYXRjaCgoZXJyKSA9PiB7CiAgICAgICAgY29uc29sZS53YXJuKCdbR2xvYmFsU2NoZWR1bGVyXSBFcnJvIGFvIHJlYWdlbmRhciBsZW1icmV0ZXMgbmEgYWJlcnR1cmE6JywgZXJyKTsKICAgICAgICAvLyBQZXJtaXRlIG5vdmEgdGVudGF0aXZhIHNlIGhvdXZlciBlcnJvIChleDogU1cgYWluZGEgbsOjbyBwcm9udG8pCiAgICAgICAgaGFzU2NoZWR1bGVkUmVmLmN1cnJlbnQgPSBmYWxzZTsKICAgICAgfSk7CiAgfSwgW2lzQXV0aGVudGljYXRlZCwgdXNlciwgcmVzY2hlZHVsZU9uQXBwT3Blbl0pOwoKICAvLyBSZXNldGFyIGd1YXJkIGFvIGZhemVyIGxvZ291dCDigJQgcGVybWl0ZSByZWFnZW5kYW1lbnRvIG5vIHByw7N4aW1vIGxvZ2luCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGlmICghaXNBdXRoZW50aWNhdGVkKSB7CiAgICAgIGhhc1NjaGVkdWxlZFJlZi5jdXJyZW50ID0gZmFsc2U7CiAgICB9CiAgfSwgW2lzQXV0aGVudGljYXRlZF0pOwoKICAvLyBMaXN0ZW5lciBnbG9iYWwgZGUgTk9USUZJQ0FUSU9OX0RFTElWRVJFRCDigJQgcmVhZ2VuZGEgYXDDs3MgY2FkYSBkaXNwYXJvLgogIC8vIENPUlJFw4fDg08gQlVHIDU6IGFudGVzLCBlc3RlIGxpc3RlbmVyIGV4aXN0aWEgYXBlbmFzIGVtIFJlbWluZGVycy50c3gsCiAgLy8gZW50w6NvIGxlbWJyZXRlcyBvbmNlX2FfZGF5IHPDsyBlcmFtIHJlYWdlbmRhZG9zIHNlIG8gdXN1w6FyaW8gZXN0aXZlc3NlCiAgLy8gbmVzc2EgdGVsYSBxdWFuZG8gYSBub3RpZmljYcOnw6NvIGRpc3BhcmFzc2UuCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGlmICghaXNBdXRoZW50aWNhdGVkIHx8ICF1c2VyIHx8ICEoJ3NlcnZpY2VXb3JrZXInIGluIG5hdmlnYXRvcikpIHJldHVybjsKCiAgICBjb25zdCBoYW5kbGVTd01lc3NhZ2UgPSAoZXZlbnQ6IE1lc3NhZ2VFdmVudCkgPT4gewogICAgICBpZiAoZXZlbnQuZGF0YT8udHlwZSAhPT0gJ05PVElGSUNBVElPTl9ERUxJVkVSRUQnKSByZXR1cm47CiAgICAgIGNvbnN0IHJlbWluZGVySWQ6IHN0cmluZyB8IHVuZGVmaW5lZCA9IGV2ZW50LmRhdGEucmVtaW5kZXJJZDsKICAgICAgaWYgKCFyZW1pbmRlcklkKSByZXR1cm47CgogICAgICAvLyBCdXNjYXIgbyBsZW1icmV0ZSBubyBGaXJlc3RvcmUgcGFyYSBnYXJhbnRpciBkYWRvcyBhdHVhbGl6YWRvcwogICAgICBmaXJlc3RvcmVTZXJ2aWNlLmdldFJlbWluZGVyQ29uZmlncyh1c2VyLnVpZCkKICAgICAgICAudGhlbigocmVtaW5kZXJzOiBSZW1pbmRlckNvbmZpZ1tdKSA9PiB7CiAgICAgICAgICBjb25zdCByZW1pbmRlciA9IHJlbWluZGVycy5maW5kKChyKSA9PiByLmlkID09PSByZW1pbmRlcklkKTsKICAgICAgICAgIGlmIChyZW1pbmRlciAmJiByZW1pbmRlci5lbmFibGVkKSB7CiAgICAgICAgICAgIGNvbnNvbGUubG9nKGBbR2xvYmFsU2NoZWR1bGVyXSBSZWFnZW5kYW5kbyAiJHtyZW1pbmRlci50aXRsZX0iIGFww7NzIGRpc3Bhcm9gKTsKICAgICAgICAgICAgcmV0dXJuIHNjaGVkdWxlTmV4dFJlbWluZGVyKHJlbWluZGVyKTsKICAgICAgICAgIH0KICAgICAgICB9KQogICAgICAgIC5jYXRjaCgoZXJyKSA9PiB7CiAgICAgICAgICBjb25zb2xlLndhcm4oJ1tHbG9iYWxTY2hlZHVsZXJdIEVycm8gYW8gcmVhZ2VuZGFyIGFww7NzIGRpc3Bhcm86JywgZXJyKTsKICAgICAgICB9KTsKICAgIH07CgogICAgbmF2aWdhdG9yLnNlcnZpY2VXb3JrZXIuYWRkRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIGhhbmRsZVN3TWVzc2FnZSk7CiAgICByZXR1cm4gKCkgPT4gbmF2aWdhdG9yLnNlcnZpY2VXb3JrZXIucmVtb3ZlRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIGhhbmRsZVN3TWVzc2FnZSk7CiAgfSwgW2lzQXV0aGVudGljYXRlZCwgdXNlciwgc2NoZWR1bGVOZXh0UmVtaW5kZXJdKTsKCiAgLy8gQ29tcG9uZW50ZSBpbnZpc8OtdmVsIOKAlCBhcGVuYXMgbMOzZ2ljYSwgc2VtIGVsZW1lbnRvcyByZW5kZXJpemFkb3MKICByZXR1cm4gbnVsbDsKfQoKZnVuY3Rpb24gVGhlbWVkVG9hc3RlcigpIHsKICBjb25zdCB7IHRoZW1lIH0gPSB1c2VUaGVtZSgpOwogIHJldHVybiAoCiAgICA8VG9hc3RlcgogICAgICBwb3NpdGlvbj0idG9wLWNlbnRlciIKICAgICAgdG9hc3RPcHRpb25zPXt7CiAgICAgICAgc3R5bGU6IHsKICAgICAgICAgIGJhY2tncm91bmQ6IHRoZW1lID09PSAiZGFyayIgPyAiIzI2MjYyNiIgOiAid2hpdGUiLAogICAgICAgICAgY29sb3I6IHRoZW1lID09PSAiZGFyayIgPyAiI2Y1ZjVmNSIgOiAiIzExMSIsCiAgICAgICAgICBib3JkZXI6IHRoZW1lID09PSAiZGFyayIgPyAiMXB4IHNvbGlkICM0MDQwNDAiIDogIjFweCBzb2xpZCAjZTVlN2ViIiwKICAgICAgICAgIGJvcmRlclJhZGl1czogIjEwcHgiLAogICAgICAgICAgZm9udFNpemU6ICIxNHB4IiwKICAgICAgICB9LAogICAgICB9fQogICAgLz4KICApOwp9CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBBcHAoKSB7CiAgY29uc3Qgc3lzdGVtVGhlbWUgPQogICAgdHlwZW9mIHdpbmRvdyAhPT0gInVuZGVmaW5lZCIgJiYKICAgIHdpbmRvdy5tYXRjaE1lZGlhPy4oIihwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykiKS5tYXRjaGVzCiAgICAgID8gImRhcmsiCiAgICAgIDogImxpZ2h0IjsKICByZXR1cm4gKAogICAgPFRoZW1lUHJvdmlkZXIgZGVmYXVsdFRoZW1lPXtzeXN0ZW1UaGVtZX0gc3dpdGNoYWJsZT4KICAgICAgPEVycm9yQm91bmRhcnk+CiAgICAgICAgey8qIFJlYWdlbmRhbWVudG8gZ2xvYmFsOiBhdGl2byBpbmRlcGVuZGVudGUgZGEgcm90YSBhdHVhbCAqL30KICAgICAgICA8R2xvYmFsUmVtaW5kZXJTY2hlZHVsZXIgLz4KICAgICAgICA8U3dpdGNoPgogICAgICAgICAgPFJvdXRlIHBhdGg9Ii8iIGNvbXBvbmVudD17SG9tZX0gLz4KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvbG9naW4iIGNvbXBvbmVudD17RmlyZWJhc2VMb2dpbn0gLz4KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvbG9nb3V0IiBjb21wb25lbnQ9e0xvZ291dH0gLz4KICAgICAgICAgIAogICAgICAgICAgey8qIFJvdGFzIHF1ZSBleGlnZW0gZXN0YXIgbG9nYWRvIG1hcyBOw4NPIHRlciBjb21wbGV0YWRvIG8gb25ib2FyZGluZyBhaW5kYSAqL30KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvd2VsY29tZSI+CiAgICAgICAgICAgIDxBdXRoR3VhcmQgcmVxdWlyZU9uYm9hcmRpbmc9e2ZhbHNlfT48V2VsY29tZSAvPjwvQXV0aEd1YXJkPgogICAgICAgICAgPC9Sb3V0ZT4KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvb25ib2FyZGluZyI+CiAgICAgICAgICAgIDxBdXRoR3VhcmQgcmVxdWlyZU9uYm9hcmRpbmc9e2ZhbHNlfT48T25ib2FyZGluZyAvPjwvQXV0aEd1YXJkPgogICAgICAgICAgPC9Sb3V0ZT4KCiAgICAgICAgICB7LyogUm90YXMgcXVlIGV4aWdlbSBlc3RhciBsb2dhZG8gRSB0ZXIgY29tcGxldGF0ZWRvIG8gb25ib2FyZGluZyAqL30KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvZGFzaGJvYXJkIj4KICAgICAgICAgICAgPEF1dGhHdWFyZD48RGFzaGJvYXJkIC8+PC9BdXRoR3VhcmQ+CiAgICAgICAgICA8L1JvdXRlPgogICAgICAgICAgPFJvdXRlIHBhdGg9Ii90cmFpbmVyIj4KICAgICAgICAgICAgPEF1dGhHdWFyZD48SUFUcmFpbmVyIC8+PC9BdXRoR3VhcmQ+CiAgICAgICAgICA8L1JvdXRlPgogICAgICAgICAgPFJvdXRlIHBhdGg9Ii9udXRyaXRpb24iPgogICAgICAgICAgICA8QXV0aEd1YXJkPjxOdXRyaXRpb24gLz48L0F1dGhHdWFyZD4KICAgICAgICAgIDwvUm91dGU+CiAgICAgICAgICA8Um91dGUgcGF0aD0iL2dvYWxzIj4KICAgICAgICAgICAgPEF1dGhHdWFyZD48R29hbHMgLz48L0F1dGhHdWFyZD4KICAgICAgICAgIDwvUm91dGU+CiAgICAgICAgICA8Um91dGUgcGF0aD0iL2hpc3RvcnkiPgogICAgICAgICAgICA8QXV0aEd1YXJkPjxIaXN0b3J5IC8+PC9BdXRoR3VhcmQ+CiAgICAgICAgICA8L1JvdXRlPgogICAgICAgICAgPFJvdXRlIHBhdGg9Ii9ldm9sdWNhbyI+CiAgICAgICAgICAgIDxBdXRoR3VhcmQ+PEV2b2x1dGlvbiAvPjwvQXV0aEd1YXJkPgogICAgICAgICAgPC9Sb3V0ZT4KICAgICAgICAgIDxSb3V0ZSBwYXRoPSIvcHJvZmlsZSI+CiAgICAgICAgICAgIDxBdXRoR3VhcmQ+PFByb2ZpbGUgLz48L0F1dGhHdWFyZD4KICAgICAgICAgIDwvUm91dGU+CiAgICAgICAgICA8Um91dGUgcGF0aD0iL3JlbWluZGVycyI+CiAgICAgICAgICAgIDxBdXRoR3VhcmQ+PFJlbWluZGVycyAvPjwvQXV0aEd1YXJkPgogICAgICAgICAgPC9Sb3V0ZT4KICAgICAgICAgIAogICAgICAgICAgPFJvdXRlIHBhdGg9Ii9wcm9jZXNzaW5nIiBjb21wb25lbnQ9e1Byb2Nlc3Npbmd9IC8+CiAgICAgICAgICA8Um91dGUgY29tcG9uZW50PXtOb3RGb3VuZH0gLz4KICAgICAgICA8L1N3aXRjaD4KICAgICAgICA8VGhlbWVkVG9hc3RlciAvPgogICAgICA8L0Vycm9yQm91bmRhcnk+CiAgICA8L1RoZW1lUHJvdmlkZXI+CiAgKTsKfQo=
+import { Switch, Route, useLocation } from "wouter";
+import { Toaster } from "sonner";
+import { ThemeProvider, useTheme } from "@/contexts/ThemeContext";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import { useAuth } from "@/contexts/AuthContext";
+import { isOnboardingComplete } from "@/hooks/useFirebaseAuth";
+import { useEffect, useRef } from "react";
+import { firestoreService, ReminderConfig } from "@/hooks/useFirebaseFirestore";
+import { useRecurringReminders } from "@/hooks/useLocalNotifications";
+import { initCapacitor } from "@/lib/capacitorSetup";
+
+// Inicializar Capacitor (canal de notificações, status bar) — apenas no nativo
+initCapacitor().catch((err) => console.warn("[App] Capacitor init:", err));
+
+import Home from "@/pages/Home";
+import FirebaseLogin from "@/pages/FirebaseLogin";
+import Welcome from "@/pages/Welcome";
+import Onboarding from "@/pages/Onboarding";
+import Processing from "@/pages/Processing";
+import Dashboard from "@/pages/Dashboard";
+import IATrainer from "@/pages/IATrainer";
+import Nutrition from "@/pages/Nutrition";
+import Goals from "@/pages/Goals";
+import History from "@/pages/History";
+import Evolution from "@/pages/Evolution";
+import Profile from "@/pages/Profile";
+import Reminders from "@/pages/Reminders";
+import NotFound from "@/pages/NotFound";
+import Logout from "@/pages/Logout";
+
+// ─── Componente para Proteção de Rotas e Redirecionamento Inteligente ─────────
+function AuthGuard({ children, requireOnboarding = true }: { children: React.ReactNode, requireOnboarding?: boolean }) {
+  const { isAuthenticated, loading, profile } = useAuth();
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    if (loading) return;
+    
+    if (!isAuthenticated) {
+      navigate("/login");
+    } else if (requireOnboarding && !isOnboardingComplete(profile)) {
+      // Se está logado mas não terminou o cadastro, vai para onboarding
+      navigate("/onboarding");
+    } else if (!requireOnboarding && isOnboardingComplete(profile)) {
+      // Se já terminou o cadastro e tenta acessar onboarding/welcome, vai para dashboard
+      navigate("/dashboard");
+    }
+  }, [isAuthenticated, loading, profile, navigate, requireOnboarding]);
+
+  if (loading) return null;
+  return <>{children}</>;
+}
+
+// ─── Reagendamento Global de Lembretes ───────────────────────────────────────
+// CORREÇÃO BUG 3: rescheduleOnAppOpen era chamado apenas na tela /reminders.
+// Se o usuário abrisse Dashboard, Treinos, IA ou qualquer outra tela, os
+// lembretes não eram reagendados após o Service Worker ser encerrado pelo Android.
+//
+// Este componente garante que o reagendamento ocorra sempre que o usuário
+// estiver autenticado, independentemente de qual tela está aberta.
+// Também registra o listener global de NOTIFICATION_DELIVERED, resolvendo
+// o BUG 5 (apenas a tela Lembretes recebia o evento e reagendava).
+function GlobalReminderScheduler() {
+  const { user, isAuthenticated } = useAuth();
+  const { scheduleNextReminder, rescheduleOnAppOpen } = useRecurringReminders();
+  const hasScheduledRef = useRef(false);
+
+  // Reagendar ao autenticar — uma vez por sessão, qualquer que seja a tela inicial
+  useEffect(() => {
+    if (!isAuthenticated || !user || hasScheduledRef.current) return;
+    if (!('serviceWorker' in navigator)) return;
+
+    hasScheduledRef.current = true;
+
+    firestoreService.getReminderConfigs(user.uid)
+      .then((reminders: ReminderConfig[]) => {
+        const active = reminders.filter((r) => r.enabled);
+        if (active.length === 0) return Promise.resolve(0);
+        return rescheduleOnAppOpen(active);
+      })
+      .then((count) => {
+        if (typeof count === 'number' && count > 0) {
+          console.log(`[GlobalScheduler] ${count} lembrete(s) reagendado(s) ao abrir o app`);
+        }
+      })
+      .catch((err) => {
+        console.warn('[GlobalScheduler] Erro ao reagendar lembretes na abertura:', err);
+        // Permite nova tentativa se houver erro (ex: SW ainda não pronto)
+        hasScheduledRef.current = false;
+      });
+  }, [isAuthenticated, user, rescheduleOnAppOpen]);
+
+  // Resetar guard ao fazer logout — permite reagendamento no próximo login
+  useEffect(() => {
+    if (!isAuthenticated) {
+      hasScheduledRef.current = false;
+    }
+  }, [isAuthenticated]);
+
+  // Listener global de NOTIFICATION_DELIVERED — reagenda após cada disparo.
+  // CORREÇÃO BUG 5: antes, este listener existia apenas em Reminders.tsx,
+  // então lembretes once_a_day só eram reagendados se o usuário estivesse
+  // nessa tela quando a notificação disparasse.
+  useEffect(() => {
+    if (!isAuthenticated || !user || !('serviceWorker' in navigator)) return;
+
+    const handleSwMessage = (event: MessageEvent) => {
+      if (event.data?.type !== 'NOTIFICATION_DELIVERED') return;
+      const reminderId: string | undefined = event.data.reminderId;
+      if (!reminderId) return;
+
+      // Buscar o lembrete no Firestore para garantir dados atualizados
+      firestoreService.getReminderConfigs(user.uid)
+        .then((reminders: ReminderConfig[]) => {
+          const reminder = reminders.find((r) => r.id === reminderId);
+          if (reminder && reminder.enabled) {
+            console.log(`[GlobalScheduler] Reagendando "${reminder.title}" após disparo`);
+            return scheduleNextReminder(reminder);
+          }
+        })
+        .catch((err) => {
+          console.warn('[GlobalScheduler] Erro ao reagendar após disparo:', err);
+        });
+    };
+
+    navigator.serviceWorker.addEventListener('message', handleSwMessage);
+    return () => navigator.serviceWorker.removeEventListener('message', handleSwMessage);
+  }, [isAuthenticated, user, scheduleNextReminder]);
+
+  // Componente invisível — apenas lógica, sem elementos renderizados
+  return null;
+}
+
+function ThemedToaster() {
+  const { theme } = useTheme();
+  return (
+    <Toaster
+      position="top-center"
+      toastOptions={{
+        style: {
+          background: theme === "dark" ? "#262626" : "white",
+          color: theme === "dark" ? "#f5f5f5" : "#111",
+          border: theme === "dark" ? "1px solid #404040" : "1px solid #e5e7eb",
+          borderRadius: "10px",
+          fontSize: "14px",
+        },
+      }}
+    />
+  );
+}
+
+export default function App() {
+  const systemTheme =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  return (
+    <ThemeProvider defaultTheme={systemTheme} switchable>
+      <ErrorBoundary>
+        {/* Reagendamento global: ativo independente da rota atual */}
+        <GlobalReminderScheduler />
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/login" component={FirebaseLogin} />
+          <Route path="/logout" component={Logout} />
+          
+          {/* Rotas que exigem estar logado mas NÃO ter completado o onboarding ainda */}
+          <Route path="/welcome">
+            <AuthGuard requireOnboarding={false}><Welcome /></AuthGuard>
+          </Route>
+          <Route path="/onboarding">
+            <AuthGuard requireOnboarding={false}><Onboarding /></AuthGuard>
+          </Route>
+
+          {/* Rotas que exigem estar logado E ter completatedo o onboarding */}
+          <Route path="/dashboard">
+            <AuthGuard><Dashboard /></AuthGuard>
+          </Route>
+          <Route path="/trainer">
+            <AuthGuard><IATrainer /></AuthGuard>
+          </Route>
+          <Route path="/nutrition">
+            <AuthGuard><Nutrition /></AuthGuard>
+          </Route>
+          <Route path="/goals">
+            <AuthGuard><Goals /></AuthGuard>
+          </Route>
+          <Route path="/history">
+            <AuthGuard><History /></AuthGuard>
+          </Route>
+          <Route path="/evolucao">
+            <AuthGuard><Evolution /></AuthGuard>
+          </Route>
+          <Route path="/profile">
+            <AuthGuard><Profile /></AuthGuard>
+          </Route>
+          <Route path="/reminders">
+            <AuthGuard><Reminders /></AuthGuard>
+          </Route>
+          
+          <Route path="/processing" component={Processing} />
+          <Route component={NotFound} />
+        </Switch>
+        <ThemedToaster />
+      </ErrorBoundary>
+    </ThemeProvider>
+  );
+}

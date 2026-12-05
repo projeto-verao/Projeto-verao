@@ -1,1 +1,302 @@
-aW1wb3J0IHsgdXNlU3RhdGUsIHVzZUVmZmVjdCwgdXNlQ2FsbGJhY2sgfSBmcm9tICJyZWFjdCI7CmltcG9ydCB7IHVzZUF1dGggfSBmcm9tICJAL2NvbnRleHRzL0F1dGhDb250ZXh0IjsKaW1wb3J0IEFwcExheW91dCBmcm9tICJAL2NvbXBvbmVudHMvQXBwTGF5b3V0IjsKaW1wb3J0IHsKICBmaXJlc3RvcmVTZXJ2aWNlLAogIEJvZHlQcm9ncmVzc0VudHJ5LAogIFdvcmtvdXRDb21wbGV0aW9uRW50cnksCiAgV2F0ZXJMb2dFbnRyeSwKfSBmcm9tICJAL2hvb2tzL3VzZUZpcmViYXNlRmlyZXN0b3JlIjsKaW1wb3J0IHsKICBMb2FkZXIyLCBUcmVuZGluZ1VwLCBTY2FsZSwgRmxhbWUsIENsb2NrLCBEcm9wbGV0cywKICBDaGV2cm9uUmlnaHQsIER1bWJiZWxsLCBDYW1lcmEsCn0gZnJvbSAibHVjaWRlLXJlYWN0IjsKaW1wb3J0IHsgdXNlTG9jYXRpb24gfSBmcm9tICJ3b3V0ZXIiOwppbXBvcnQgewogIEJhckNoYXJ0LCBCYXIsIFhBeGlzLCBZQXhpcywgQ2FydGVzaWFuR3JpZCwgVG9vbHRpcCwgUmVzcG9uc2l2ZUNvbnRhaW5lciwKfSBmcm9tICJyZWNoYXJ0cyI7CgpmdW5jdGlvbiBkYXlLZXkobXM6IG51bWJlcik6IHN0cmluZyB7CiAgY29uc3QgZCA9IG5ldyBEYXRlKG1zKTsKICByZXR1cm4gYCR7ZC5nZXRGdWxsWWVhcigpfS0ke2QuZ2V0TW9udGgoKX0tJHtkLmdldERhdGUoKX1gOwp9CgpmdW5jdGlvbiBmb3JtYXREdXJhdGlvbih0b3RhbFNlY29uZHM6IG51bWJlcik6IHN0cmluZyB7CiAgY29uc3QgaG91cnMgPSBNYXRoLmZsb29yKHRvdGFsU2Vjb25kcyAvIDM2MDApOwogIGNvbnN0IG1pbnV0ZXMgPSBNYXRoLnJvdW5kKCh0b3RhbFNlY29uZHMgJSAzNjAwKSAvIDYwKTsKICBpZiAoaG91cnMgPiAwKSByZXR1cm4gYCR7aG91cnN9aCR7bWludXRlcyA+IDAgPyBgICR7bWludXRlc31taW5gIDogIiJ9YDsKICByZXR1cm4gYCR7bWludXRlc30gbWluYDsKfQoKZnVuY3Rpb24gZm9ybWF0U2hvcnREYXRlKG1zOiBudW1iZXIpOiBzdHJpbmcgewogIHJldHVybiBuZXcgRGF0ZShtcykudG9Mb2NhbGVEYXRlU3RyaW5nKCJwdC1CUiIsIHsgZGF5OiAiMi1kaWdpdCIsIG1vbnRoOiAiMi1kaWdpdCIgfSk7Cn0KCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEV2b2x1dGlvbigpIHsKICBjb25zdCBbLCBuYXZpZ2F0ZV0gPSB1c2VMb2NhdGlvbigpOwogIGNvbnN0IHsgdXNlciwgaXNBdXRoZW50aWNhdGVkLCBsb2FkaW5nIH0gPSB1c2VBdXRoKCk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAobG9hZGluZykgcmV0dXJuOwogICAgaWYgKCFpc0F1dGhlbnRpY2F0ZWQpIG5hdmlnYXRlKCIvbG9naW4iKTsKICB9LCBbaXNBdXRoZW50aWNhdGVkLCBsb2FkaW5nLCBuYXZpZ2F0ZV0pOwoKICBjb25zdCBbY29tcGxldGlvbnMsIHNldENvbXBsZXRpb25zXSA9IHVzZVN0YXRlPFdvcmtvdXRDb21wbGV0aW9uRW50cnlbXT4oW10pOwogIGNvbnN0IFtwcm9ncmVzcywgc2V0UHJvZ3Jlc3NdID0gdXNlU3RhdGU8Qm9keVByb2dyZXNzRW50cnlbXT4oW10pOwogIGNvbnN0IFt3YXRlckxvZ3MsIHNldFdhdGVyTG9nc10gPSB1c2VTdGF0ZTxXYXRlckxvZ0VudHJ5W10+KFtdKTsKICBjb25zdCBbdG9kYXlXYXRlciwgc2V0VG9kYXlXYXRlcl0gPSB1c2VTdGF0ZSgwKTsKICBjb25zdCBbaXNMb2FkaW5nLCBzZXRJc0xvYWRpbmddID0gdXNlU3RhdGUodHJ1ZSk7CgogIGNvbnN0IGxvYWQgPSB1c2VDYWxsYmFjayhhc3luYyAoKSA9PiB7CiAgICBpZiAoIXVzZXIpIHJldHVybjsKICAgIHNldElzTG9hZGluZyh0cnVlKTsKICAgIHRyeSB7CiAgICAgIGNvbnN0IFtjb21wLCBwcm9nLCB3YXRlciwgdG9kYXldID0gYXdhaXQgUHJvbWlzZS5hbGwoWwogICAgICAgIGZpcmVzdG9yZVNlcnZpY2UuZ2V0Q29tcGxldGlvbkhpc3RvcnkodXNlci51aWQsIDkwKSwKICAgICAgICBmaXJlc3RvcmVTZXJ2aWNlLmdldEJvZHlQcm9ncmVzc0hpc3RvcnkodXNlci51aWQsIDYwKSwKICAgICAgICBmaXJlc3RvcmVTZXJ2aWNlLmdldFdhdGVySGlzdG9yeSh1c2VyLnVpZCwgMTQpLAogICAgICAgIGZpcmVzdG9yZVNlcnZpY2UuZ2V0VG9kYXlXYXRlcih1c2VyLnVpZCksCiAgICAgIF0pOwogICAgICBzZXRDb21wbGV0aW9ucyhjb21wKTsKICAgICAgc2V0UHJvZ3Jlc3MocHJvZyk7CiAgICAgIHNldFdhdGVyTG9ncyh3YXRlcik7CiAgICAgIHNldFRvZGF5V2F0ZXIodG9kYXkpOwogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgIGNvbnNvbGUuZXJyb3IoIkVycm8gYW8gY2FycmVnYXIgZXZvbHXDp8OjbzoiLCBlcnIpOwogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0SXNMb2FkaW5nKGZhbHNlKTsKICAgIH0KICB9LCBbdXNlcl0pOwoKICB1c2VFZmZlY3QoKCkgPT4geyBpZiAodXNlcikgbG9hZCgpOyB9LCBbdXNlciwgbG9hZF0pOwoKICAvLyDilIDilIAgRGVyaXZhZG9zIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgAogIGNvbnN0IHRvdGFsV29ya291dHMgPSBjb21wbGV0aW9ucy5sZW5ndGg7CiAgY29uc3QgdG90YWxEdXJhdGlvbiA9IGNvbXBsZXRpb25zLnJlZHVjZSgoc3VtLCBjKSA9PiBzdW0gKyAoYy5kdXJhdGlvbiB8fCAwKSwgMCk7CgogIGNvbnN0IHN0cmVhayA9ICgoKSA9PiB7CiAgICBjb25zdCBkYXlzID0gbmV3IFNldChjb21wbGV0aW9ucy5tYXAoKGMpID0+IGRheUtleShjLmNyZWF0ZWRBdC50b01pbGxpcygpKSkpOwogICAgbGV0IGNvdW50ID0gMDsKICAgIGNvbnN0IGN1cnNvciA9IG5ldyBEYXRlKCk7CiAgICAvLyBTZSBob2plIGFpbmRhIG7Do28gdHJlaW5vdSwgYSBzZXF1w6puY2lhIHBvZGUgdGVybWluYXIgb250ZW0KICAgIGlmICghZGF5cy5oYXMoZGF5S2V5KGN1cnNvci5nZXRUaW1lKCkpKSkgY3Vyc29yLnNldERhdGUoY3Vyc29yLmdldERhdGUoKSAtIDEpOwogICAgd2hpbGUgKGRheXMuaGFzKGRheUtleShjdXJzb3IuZ2V0VGltZSgpKSkpIHsKICAgICAgY291bnQrKzsKICAgICAgY3Vyc29yLnNldERhdGUoY3Vyc29yLmdldERhdGUoKSAtIDEpOwogICAgfQogICAgcmV0dXJuIGNvdW50OwogIH0pKCk7CgogIC8vIEphbmVsYXMgbcOzdmVpcyBkZSA3IGRpYXMsIGRhIG1haXMgYW50aWdhICg4IHNlbWFuYXMgYXRyw6FzKSBhdMOpIGhvamUKICBjb25zdCB3ZWVrbHlCYXJzID0gKCgpID0+IHsKICAgIGNvbnN0IHJlc3VsdDogeyBsYWJlbDogc3RyaW5nOyB0cmVpbm9zOiBudW1iZXIgfVtdID0gW107CiAgICBmb3IgKGxldCBpID0gNzsgaSA+PSAwOyBpLS0pIHsKICAgICAgY29uc3QgZW5kTXMgPSBEYXRlLm5vdygpIC0gaSAqIDcgKiAyNCAqIDYwICogNjAgKiAxMDAwOwogICAgICBjb25zdCBzdGFydE1zID0gZW5kTXMgLSA3ICogMjQgKiA2MCAqIDYwICogMTAwMDsKICAgICAgY29uc3QgY291bnQgPSBjb21wbGV0aW9ucy5maWx0ZXIoKGMpID0+IHsKICAgICAgICBjb25zdCB0ID0gYy5jcmVhdGVkQXQudG9NaWxsaXMoKTsKICAgICAgICByZXR1cm4gdCA+IHN0YXJ0TXMgJiYgdCA8PSBlbmRNczsKICAgICAgfSkubGVuZ3RoOwogICAgICByZXN1bHQucHVzaCh7IGxhYmVsOiBmb3JtYXRTaG9ydERhdGUoc3RhcnRNcyksIHRyZWlub3M6IGNvdW50IH0pOwogICAgfQogICAgcmV0dXJuIHJlc3VsdDsKICB9KSgpOwoKICBjb25zdCB3YXRlckJhcnMgPSAoKCkgPT4gewogICAgY29uc3QgcmVzdWx0OiB7IGxhYmVsOiBzdHJpbmc7IG1sOiBudW1iZXIgfVtdID0gW107CiAgICBmb3IgKGxldCBpID0gNjsgaSA+PSAwOyBpLS0pIHsKICAgICAgY29uc3QgZCA9IG5ldyBEYXRlKCk7CiAgICAgIGQuc2V0RGF0ZShkLmdldERhdGUoKSAtIGkpOwogICAgICBjb25zdCBrZXkgPSBkYXlLZXkoZC5nZXRUaW1lKCkpOwogICAgICBjb25zdCB0b3RhbCA9IHdhdGVyTG9ncwogICAgICAgIC5maWx0ZXIoKHcpID0+IGRheUtleSh3LmNyZWF0ZWRBdC50b01pbGxpcygpKSA9PT0ga2V5KQogICAgICAgIC5yZWR1Y2UoKHN1bSwgdykgPT4gc3VtICsgKHcuYW1vdW50TWwgfHwgMCksIDApOwogICAgICByZXN1bHQucHVzaCh7CiAgICAgICAgbGFiZWw6IGQudG9Mb2NhbGVEYXRlU3RyaW5nKCJwdC1CUiIsIHsgd2Vla2RheTogInNob3J0IiB9KS5yZXBsYWNlKCIuIiwgIiIpLAogICAgICAgIG1sOiB0b3RhbCwKICAgICAgfSk7CiAgICB9CiAgICByZXR1cm4gcmVzdWx0OwogIH0pKCk7CgogIGNvbnN0IGxhdGVzdFByb2dyZXNzID0gcHJvZ3Jlc3NbMF07CiAgY29uc3Qgb2xkZXN0UHJvZ3Jlc3MgPSBwcm9ncmVzc1twcm9ncmVzcy5sZW5ndGggLSAxXTsKICBjb25zdCB3ZWlnaHREaWZmID0KICAgIGxhdGVzdFByb2dyZXNzPy53ZWlnaHRLZyAmJiBvbGRlc3RQcm9ncmVzcz8ud2VpZ2h0S2cgJiYgcHJvZ3Jlc3MubGVuZ3RoID4gMQogICAgICA/IGxhdGVzdFByb2dyZXNzLndlaWdodEtnIC0gb2xkZXN0UHJvZ3Jlc3Mud2VpZ2h0S2cKICAgICAgOiBudWxsOwoKICBjb25zdCBwaG90b3MgPSBwcm9ncmVzcy5maWx0ZXIoKHApID0+IHAucGhvdG9VcmwpOwogIGNvbnN0IGZpcnN0UGhvdG8gPSBwaG90b3NbcGhvdG9zLmxlbmd0aCAtIDFdOwogIGNvbnN0IGxhc3RQaG90byA9IHBob3Rvc1swXTsKCiAgaWYgKGxvYWRpbmcgfHwgaXNMb2FkaW5nKSB7CiAgICByZXR1cm4gKAogICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLWgtc2NyZWVuIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGJnLWJhY2tncm91bmQiPgogICAgICAgIDxMb2FkZXIyIGNsYXNzTmFtZT0idy04IGgtOCBhbmltYXRlLXNwaW4gdGV4dC1vcmFuZ2UtNTAwIiAvPgogICAgICA8L2Rpdj4KICAgICk7CiAgfQoKICByZXR1cm4gKAogICAgPEFwcExheW91dD4KICAgICAgPGRpdiBjbGFzc05hbWU9InB4LTUgcHQtOCBwYi00Ij4KICAgICAgICA8aDEgY2xhc3NOYW1lPSJ0ZXh0LTJ4bCBmb250LWJsYWNrIHRleHQtZm9yZWdyb3VuZCB0cmFja2luZy10aWdodCBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICA8VHJlbmRpbmdVcCBjbGFzc05hbWU9InRleHQtZ3JlZW4tNjAwIiAvPiBNSU5IQSBFVk9MVcOHw4NPCiAgICAgICAgPC9oMT4KICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj5TZXUgcHJvZ3Jlc3NvIG51bSBzw7MgbHVnYXI8L3A+CiAgICAgIDwvZGl2PgoKICAgICAgPGRpdiBjbGFzc05hbWU9InB4LTUgcGItMjQgc3BhY2UteS02Ij4KICAgICAgICB7LyogUmVzdW1vICovfQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy0yIGdhcC0zIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1jYXJkIHAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20iPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgbWItMiI+CiAgICAgICAgICAgICAgPER1bWJiZWxsIHNpemU9ezE0fSBjbGFzc05hbWU9InRleHQtb3JhbmdlLTUwMCIgLz4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtWzEwcHhdIGZvbnQtYm9sZCB0ZXh0LW11dGVkLWZvcmVncm91bmQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCI+VHJlaW5vczwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC14bCBmb250LWJsYWNrIHRleHQtZm9yZWdyb3VuZCI+e3RvdGFsV29ya291dHN9PC9wPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+Y29uY2x1w61kb3MgKMO6bHRpbW9zIDkwKTwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImJnLWNhcmQgcC00IHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItYm9yZGVyIHNoYWRvdy1zbSI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiBtYi0yIj4KICAgICAgICAgICAgICA8RmxhbWUgc2l6ZT17MTR9IGNsYXNzTmFtZT0idGV4dC1yZWQtNTAwIiAvPgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC1bMTBweF0gZm9udC1ib2xkIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCB1cHBlcmNhc2UgdHJhY2tpbmctd2lkZXN0Ij5TZXF1w6puY2lhPC9zcGFuPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXhsIGZvbnQtYmxhY2sgdGV4dC1mb3JlZ3JvdW5kIj57c3RyZWFrfSB7c3RyZWFrID09PSAxID8gImRpYSIgOiAiZGlhcyJ9PC9wPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+dHJlaW5hbmRvIHNlbSBmYWxoYXI8L3A+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1jYXJkIHAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20iPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgbWItMiI+CiAgICAgICAgICAgICAgPENsb2NrIHNpemU9ezE0fSBjbGFzc05hbWU9InRleHQtYmx1ZS01MDAiIC8+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LVsxMHB4XSBmb250LWJvbGQgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIHVwcGVyY2FzZSB0cmFja2luZy13aWRlc3QiPlRlbXBvIHRvdGFsPC9zcGFuPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXhsIGZvbnQtYmxhY2sgdGV4dC1mb3JlZ3JvdW5kIj57Zm9ybWF0RHVyYXRpb24odG90YWxEdXJhdGlvbil9PC9wPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+ZGUgdHJlaW5vIGFjdW11bGFkbzwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImJnLWNhcmQgcC00IHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItYm9yZGVyIHNoYWRvdy1zbSI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiBtYi0yIj4KICAgICAgICAgICAgICA8RHJvcGxldHMgc2l6ZT17MTR9IGNsYXNzTmFtZT0idGV4dC1jeWFuLTUwMCIgLz4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtWzEwcHhdIGZvbnQtYm9sZCB0ZXh0LW11dGVkLWZvcmVncm91bmQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCI+w4FndWEgaG9qZTwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC14bCBmb250LWJsYWNrIHRleHQtZm9yZWdyb3VuZCI+e3RvZGF5V2F0ZXJ9IG1sPC9wPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+cmVnaXN0cmFkb3MgaG9qZTwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICB7LyogUGVzbyByZXN1bWlkbyAqL30KICAgICAgICA8YnV0dG9uCiAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZSgiL2hpc3RvcnkiKX0KICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIGJnLWNhcmQgcC00IHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItYm9yZGVyIHNoYWRvdy1zbSBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gdGV4dC1sZWZ0IgogICAgICAgID4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMyI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3LTEwIGgtMTAgcm91bmRlZC0yeGwgYmctb3JhbmdlLTUwIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIj4KICAgICAgICAgICAgICA8U2NhbGUgc2l6ZT17MTh9IGNsYXNzTmFtZT0idGV4dC1vcmFuZ2UtNTAwIiAvPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gZm9udC1ib2xkIHRleHQtZm9yZWdyb3VuZCI+CiAgICAgICAgICAgICAgICB7bGF0ZXN0UHJvZ3Jlc3M/LndlaWdodEtnID8gYCR7bGF0ZXN0UHJvZ3Jlc3Mud2VpZ2h0S2d9IGtnYCA6ICJTZW0gcGVzYWdlbSBhaW5kYSJ9CiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1bMTFweF0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj4KICAgICAgICAgICAgICAgIHt3ZWlnaHREaWZmICE9PSBudWxsCiAgICAgICAgICAgICAgICAgID8gYCR7d2VpZ2h0RGlmZiA+IDAgPyAiKyIgOiAiIn0ke3dlaWdodERpZmYudG9GaXhlZCgxKX0ga2cgZGVzZGUgbyBwcmltZWlybyByZWdpc3Ryb2AKICAgICAgICAgICAgICAgICAgOiAiVG9xdWUgcGFyYSB2ZXIgbyBoaXN0w7NyaWNvIGNvbXBsZXRvIGRlIG1lZGlkYXMifQogICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxDaGV2cm9uUmlnaHQgc2l6ZT17MTh9IGNsYXNzTmFtZT0idGV4dC1tdXRlZC1mb3JlZ3JvdW5kIiAvPgogICAgICAgIDwvYnV0dG9uPgoKICAgICAgICB7LyogVHJlaW5vcyBwb3Igc2VtYW5hICovfQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1jYXJkIHAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20iPgogICAgICAgICAgPGgzIGNsYXNzTmFtZT0idGV4dC14cyBmb250LWJsYWNrIHRleHQtZm9yZWdyb3VuZCB1cHBlcmNhc2UgdHJhY2tpbmctd2lkZXN0IG1iLTQiPlRyZWlub3MgcG9yIHNlbWFuYTwvaDM+CiAgICAgICAgICB7dG90YWxXb3Jrb3V0cyA+IDAgPyAoCiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoLTQ0Ij4KICAgICAgICAgICAgICA8UmVzcG9uc2l2ZUNvbnRhaW5lciB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj4KICAgICAgICAgICAgICAgIDxCYXJDaGFydCBkYXRhPXt3ZWVrbHlCYXJzfT4KICAgICAgICAgICAgICAgICAgPENhcnRlc2lhbkdyaWQgc3Ryb2tlRGFzaGFycmF5PSIzIDMiIHZlcnRpY2FsPXtmYWxzZX0gLz4KICAgICAgICAgICAgICAgICAgPFhBeGlzIGRhdGFLZXk9ImxhYmVsIiB0aWNrPXt7IGZvbnRTaXplOiAxMCB9fSAvPgogICAgICAgICAgICAgICAgICA8WUF4aXMgYWxsb3dEZWNpbWFscz17ZmFsc2V9IHRpY2s9e3sgZm9udFNpemU6IDEwIH19IHdpZHRoPXsyNH0gLz4KICAgICAgICAgICAgICAgICAgPFRvb2x0aXAgLz4KICAgICAgICAgICAgICAgICAgPEJhciBkYXRhS2V5PSJ0cmVpbm9zIiBmaWxsPSIjZjk3MzE2IiByYWRpdXM9e1s2LCA2LCAwLCAwXX0gLz4KICAgICAgICAgICAgICAgIDwvQmFyQ2hhcnQ+CiAgICAgICAgICAgICAgPC9SZXNwb25zaXZlQ29udGFpbmVyPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICkgOiAoCiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPkNvbmNsdWEgc2V1IHByaW1laXJvIHRyZWlubyBwYXJhIHZlciBvIGdyw6FmaWNvIGFxdWkuPC9wPgogICAgICAgICAgKX0KICAgICAgICA8L2Rpdj4KCiAgICAgICAgey8qIMOBZ3VhIMO6bHRpbW9zIDcgZGlhcyAqL30KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYmctY2FyZCBwLTQgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIgc2hhZG93LXNtIj4KICAgICAgICAgIDxoMyBjbGFzc05hbWU9InRleHQteHMgZm9udC1ibGFjayB0ZXh0LWZvcmVncm91bmQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCBtYi00Ij7DgWd1YSDigJQgw7psdGltb3MgNyBkaWFzIChtbCk8L2gzPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImgtNDAiPgogICAgICAgICAgICA8UmVzcG9uc2l2ZUNvbnRhaW5lciB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj4KICAgICAgICAgICAgICA8QmFyQ2hhcnQgZGF0YT17d2F0ZXJCYXJzfT4KICAgICAgICAgICAgICAgIDxDYXJ0ZXNpYW5HcmlkIHN0cm9rZURhc2hhcnJheT0iMyAzIiB2ZXJ0aWNhbD17ZmFsc2V9IC8+CiAgICAgICAgICAgICAgICA8WEF4aXMgZGF0YUtleT0ibGFiZWwiIHRpY2s9e3sgZm9udFNpemU6IDEwIH19IC8+CiAgICAgICAgICAgICAgICA8WUF4aXMgdGljaz17eyBmb250U2l6ZTogMTAgfX0gd2lkdGg9ezM2fSAvPgogICAgICAgICAgICAgICAgPFRvb2x0aXAgLz4KICAgICAgICAgICAgICAgIDxCYXIgZGF0YUtleT0ibWwiIGZpbGw9IiMwNmI2ZDQiIHJhZGl1cz17WzYsIDYsIDAsIDBdfSAvPgogICAgICAgICAgICAgIDwvQmFyQ2hhcnQ+CiAgICAgICAgICAgIDwvUmVzcG9uc2l2ZUNvbnRhaW5lcj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICB7LyogQW50ZXMgZSBkZXBvaXMgKi99CiAgICAgICAge3Bob3Rvcy5sZW5ndGggPiAwICYmIGZpcnN0UGhvdG8gJiYgbGFzdFBob3RvICYmICgKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1jYXJkIHAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20iPgogICAgICAgICAgICA8aDMgY2xhc3NOYW1lPSJ0ZXh0LXhzIGZvbnQtYmxhY2sgdGV4dC1mb3JlZ3JvdW5kIHVwcGVyY2FzZSB0cmFja2luZy13aWRlc3QgbWItNCBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICAgICAgPENhbWVyYSBzaXplPXsxNH0gY2xhc3NOYW1lPSJ0ZXh0LXB1cnBsZS01MDAiIC8+IEFudGVzIGUgZGVwb2lzCiAgICAgICAgICAgIDwvaDM+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy0yIGdhcC0zIj4KICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgPGltZwogICAgICAgICAgICAgICAgICBzcmM9e2ZpcnN0UGhvdG8ucGhvdG9Vcmx9CiAgICAgICAgICAgICAgICAgIGFsdD0iUHJpbWVpcmEgZm90byBkZSBwcm9ncmVzc28iCiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIGgtNDggb2JqZWN0LWNvdmVyIHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItYm9yZGVyIgogICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1bMTFweF0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIG10LTIgdGV4dC1jZW50ZXIgZm9udC1ib2xkIHVwcGVyY2FzZSB0cmFja2luZy13aWRlc3QiPgogICAgICAgICAgICAgICAgICB7Zm9ybWF0U2hvcnREYXRlKGZpcnN0UGhvdG8uY3JlYXRlZEF0LnRvTWlsbGlzKCkpfQogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgICAgICA8aW1nCiAgICAgICAgICAgICAgICAgIHNyYz17bGFzdFBob3RvLnBob3RvVXJsfQogICAgICAgICAgICAgICAgICBhbHQ9IkZvdG8gZGUgcHJvZ3Jlc3NvIG1haXMgcmVjZW50ZSIKICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ3LWZ1bGwgaC00OCBvYmplY3QtY292ZXIgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIiCiAgICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LVsxMXB4XSB0ZXh0LW11dGVkLWZvcmVncm91bmQgbXQtMiB0ZXh0LWNlbnRlciBmb250LWJvbGQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCI+CiAgICAgICAgICAgICAgICAgIHtmb3JtYXRTaG9ydERhdGUobGFzdFBob3RvLmNyZWF0ZWRBdC50b01pbGxpcygpKX0KICAgICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICApfQoKICAgICAgICB7Lyogw5psdGltb3MgdHJlaW5vcyAqL30KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYmctY2FyZCBwLTQgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIgc2hhZG93LXNtIj4KICAgICAgICAgIDxoMyBjbGFzc05hbWU9InRleHQteHMgZm9udC1ibGFjayB0ZXh0LWZvcmVncm91bmQgdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCBtYi00Ij7Dmmx0aW1vcyB0cmVpbm9zPC9oMz4KICAgICAgICAgIHtjb21wbGV0aW9ucy5sZW5ndGggPT09IDAgPyAoCiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPk5lbmh1bSB0cmVpbm8gY29uY2x1w61kbyBhaW5kYS4gQm9yYSBjb21lw6dhcj88L3A+CiAgICAgICAgICApIDogKAogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS0zIj4KICAgICAgICAgICAgICB7Y29tcGxldGlvbnMuc2xpY2UoMCwgNSkubWFwKChjKSA9PiAoCiAgICAgICAgICAgICAgICA8ZGl2IGtleT17Yy5pZH0gY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4iPgogICAgICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSBmb250LWJvbGQgdGV4dC1mb3JlZ3JvdW5kIj57Yy53b3Jrb3V0VGl0bGUgfHwgYERpYSAke2MuZGF5fWB9PC9wPgogICAgICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1bMTFweF0gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj4KICAgICAgICAgICAgICAgICAgICAgIHtuZXcgRGF0ZShjLmNyZWF0ZWRBdC50b01pbGxpcygpKS50b0xvY2FsZURhdGVTdHJpbmcoInB0LUJSIiwgeyBkYXk6ICIyLWRpZ2l0IiwgbW9udGg6ICIyLWRpZ2l0IiwgeWVhcjogIm51bWVyaWMiIH0pfQogICAgICAgICAgICAgICAgICAgICAgeyIg4oCiICJ9e2MuY29tcGxldGVkRXhlcmNpc2VzfS97Yy50b3RhbEV4ZXJjaXNlc30gZXhlcmPDrWNpb3MKICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQteHMgZm9udC1ib2xkIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+e2Zvcm1hdER1cmF0aW9uKGMuZHVyYXRpb24gfHwgMCl9PC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgKX0KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CiAgICA8L0FwcExheW91dD4KICApOwp9Cg==
+import { useState, useEffect, useCallback } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import AppLayout from "@/components/AppLayout";
+import {
+  firestoreService,
+  BodyProgressEntry,
+  WorkoutCompletionEntry,
+  WaterLogEntry,
+} from "@/hooks/useFirebaseFirestore";
+import {
+  Loader2, TrendingUp, Scale, Flame, Clock, Droplets,
+  ChevronRight, Dumbbell, Camera,
+} from "lucide-react";
+import { useLocation } from "wouter";
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+} from "recharts";
+
+function dayKey(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function formatDuration(totalSeconds: number): string {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.round((totalSeconds % 3600) / 60);
+  if (hours > 0) return `${hours}h${minutes > 0 ? ` ${minutes}min` : ""}`;
+  return `${minutes} min`;
+}
+
+function formatShortDate(ms: number): string {
+  return new Date(ms).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+}
+
+export default function Evolution() {
+  const [, navigate] = useLocation();
+  const { user, isAuthenticated, loading } = useAuth();
+
+  useEffect(() => {
+    if (loading) return;
+    if (!isAuthenticated) navigate("/login");
+  }, [isAuthenticated, loading, navigate]);
+
+  const [completions, setCompletions] = useState<WorkoutCompletionEntry[]>([]);
+  const [progress, setProgress] = useState<BodyProgressEntry[]>([]);
+  const [waterLogs, setWaterLogs] = useState<WaterLogEntry[]>([]);
+  const [todayWater, setTodayWater] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    if (!user) return;
+    setIsLoading(true);
+    try {
+      const [comp, prog, water, today] = await Promise.all([
+        firestoreService.getCompletionHistory(user.uid, 90),
+        firestoreService.getBodyProgressHistory(user.uid, 60),
+        firestoreService.getWaterHistory(user.uid, 14),
+        firestoreService.getTodayWater(user.uid),
+      ]);
+      setCompletions(comp);
+      setProgress(prog);
+      setWaterLogs(water);
+      setTodayWater(today);
+    } catch (err) {
+      console.error("Erro ao carregar evolução:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => { if (user) load(); }, [user, load]);
+
+  // ── Derivados ──────────────────────────────────────────────────────────────
+  const totalWorkouts = completions.length;
+  const totalDuration = completions.reduce((sum, c) => sum + (c.duration || 0), 0);
+
+  const streak = (() => {
+    const days = new Set(completions.map((c) => dayKey(c.createdAt.toMillis())));
+    let count = 0;
+    const cursor = new Date();
+    // Se hoje ainda não treinou, a sequência pode terminar ontem
+    if (!days.has(dayKey(cursor.getTime()))) cursor.setDate(cursor.getDate() - 1);
+    while (days.has(dayKey(cursor.getTime()))) {
+      count++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return count;
+  })();
+
+  // Janelas móveis de 7 dias, da mais antiga (8 semanas atrás) até hoje
+  const weeklyBars = (() => {
+    const result: { label: string; treinos: number }[] = [];
+    for (let i = 7; i >= 0; i--) {
+      const endMs = Date.now() - i * 7 * 24 * 60 * 60 * 1000;
+      const startMs = endMs - 7 * 24 * 60 * 60 * 1000;
+      const count = completions.filter((c) => {
+        const t = c.createdAt.toMillis();
+        return t > startMs && t <= endMs;
+      }).length;
+      result.push({ label: formatShortDate(startMs), treinos: count });
+    }
+    return result;
+  })();
+
+  const waterBars = (() => {
+    const result: { label: string; ml: number }[] = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = dayKey(d.getTime());
+      const total = waterLogs
+        .filter((w) => dayKey(w.createdAt.toMillis()) === key)
+        .reduce((sum, w) => sum + (w.amountMl || 0), 0);
+      result.push({
+        label: d.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", ""),
+        ml: total,
+      });
+    }
+    return result;
+  })();
+
+  const latestProgress = progress[0];
+  const oldestProgress = progress[progress.length - 1];
+  const weightDiff =
+    latestProgress?.weightKg && oldestProgress?.weightKg && progress.length > 1
+      ? latestProgress.weightKg - oldestProgress.weightKg
+      : null;
+
+  const photos = progress.filter((p) => p.photoUrl);
+  const firstPhoto = photos[photos.length - 1];
+  const lastPhoto = photos[0];
+
+  if (loading || isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+      </div>
+    );
+  }
+
+  return (
+    <AppLayout>
+      <div className="px-5 pt-8 pb-4">
+        <h1 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
+          <TrendingUp className="text-green-600" /> MINHA EVOLUÇÃO
+        </h1>
+        <p className="text-sm text-muted-foreground">Seu progresso num só lugar</p>
+      </div>
+
+      <div className="px-5 pb-24 space-y-6">
+        {/* Resumo */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Dumbbell size={14} className="text-orange-500" />
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Treinos</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{totalWorkouts}</p>
+            <p className="text-[11px] text-muted-foreground">concluídos (últimos 90)</p>
+          </div>
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Flame size={14} className="text-red-500" />
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Sequência</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{streak} {streak === 1 ? "dia" : "dias"}</p>
+            <p className="text-[11px] text-muted-foreground">treinando sem falhar</p>
+          </div>
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Clock size={14} className="text-blue-500" />
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Tempo total</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{formatDuration(totalDuration)}</p>
+            <p className="text-[11px] text-muted-foreground">de treino acumulado</p>
+          </div>
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Droplets size={14} className="text-cyan-500" />
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Água hoje</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{todayWater} ml</p>
+            <p className="text-[11px] text-muted-foreground">registrados hoje</p>
+          </div>
+        </div>
+
+        {/* Peso resumido */}
+        <button
+          onClick={() => navigate("/history")}
+          className="w-full bg-card p-4 rounded-2xl border border-border shadow-sm flex items-center justify-between text-left"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center">
+              <Scale size={18} className="text-orange-500" />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-foreground">
+                {latestProgress?.weightKg ? `${latestProgress.weightKg} kg` : "Sem pesagem ainda"}
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                {weightDiff !== null
+                  ? `${weightDiff > 0 ? "+" : ""}${weightDiff.toFixed(1)} kg desde o primeiro registro`
+                  : "Toque para ver o histórico completo de medidas"}
+              </p>
+            </div>
+          </div>
+          <ChevronRight size={18} className="text-muted-foreground" />
+        </button>
+
+        {/* Treinos por semana */}
+        <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+          <h3 className="text-xs font-black text-foreground uppercase tracking-widest mb-4">Treinos por semana</h3>
+          {totalWorkouts > 0 ? (
+            <div className="h-44">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={weeklyBars}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 10 }} width={24} />
+                  <Tooltip />
+                  <Bar dataKey="treinos" fill="#f97316" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Conclua seu primeiro treino para ver o gráfico aqui.</p>
+          )}
+        </div>
+
+        {/* Água últimos 7 dias */}
+        <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+          <h3 className="text-xs font-black text-foreground uppercase tracking-widest mb-4">Água — últimos 7 dias (ml)</h3>
+          <div className="h-40">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={waterBars}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+                <YAxis tick={{ fontSize: 10 }} width={36} />
+                <Tooltip />
+                <Bar dataKey="ml" fill="#06b6d4" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Antes e depois */}
+        {photos.length > 0 && firstPhoto && lastPhoto && (
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <h3 className="text-xs font-black text-foreground uppercase tracking-widest mb-4 flex items-center gap-2">
+              <Camera size={14} className="text-purple-500" /> Antes e depois
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <img
+                  src={firstPhoto.photoUrl}
+                  alt="Primeira foto de progresso"
+                  className="w-full h-48 object-cover rounded-2xl border border-border"
+                />
+                <p className="text-[11px] text-muted-foreground mt-2 text-center font-bold uppercase tracking-widest">
+                  {formatShortDate(firstPhoto.createdAt.toMillis())}
+                </p>
+              </div>
+              <div>
+                <img
+                  src={lastPhoto.photoUrl}
+                  alt="Foto de progresso mais recente"
+                  className="w-full h-48 object-cover rounded-2xl border border-border"
+                />
+                <p className="text-[11px] text-muted-foreground mt-2 text-center font-bold uppercase tracking-widest">
+                  {formatShortDate(lastPhoto.createdAt.toMillis())}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Últimos treinos */}
+        <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+          <h3 className="text-xs font-black text-foreground uppercase tracking-widest mb-4">Últimos treinos</h3>
+          {completions.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nenhum treino concluído ainda. Bora começar?</p>
+          ) : (
+            <div className="space-y-3">
+              {completions.slice(0, 5).map((c) => (
+                <div key={c.id} className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-foreground">{c.workoutTitle || `Dia ${c.day}`}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      {new Date(c.createdAt.toMillis()).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" })}
+                      {" • "}{c.completedExercises}/{c.totalExercises} exercícios
+                    </p>
+                  </div>
+                  <span className="text-xs font-bold text-muted-foreground">{formatDuration(c.duration || 0)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </AppLayout>
+  );
+}

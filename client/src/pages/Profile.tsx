@@ -1,1 +1,183 @@
-aW1wb3J0IHsgdXNlU3RhdGUsIHVzZUVmZmVjdCB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHsgdXNlTG9jYXRpb24gfSBmcm9tICJ3b3V0ZXIiOwppbXBvcnQgeyB1c2VBdXRoIH0gZnJvbSAiQC9jb250ZXh0cy9BdXRoQ29udGV4dCI7CmltcG9ydCBBcHBMYXlvdXQgZnJvbSAiQC9jb21wb25lbnRzL0FwcExheW91dCI7CmltcG9ydCB7CiAgVXNlciwgTG9nT3V0LCBDaGV2cm9uUmlnaHQsIER1bWJiZWxsLAogIFV0ZW5zaWxzLCBUYXJnZXQsIExvYWRlcjIsIFJlZnJlc2hDdywgTWFpbCwgQ2FsZW5kYXIsIFJ1bGVyLCBXZWlnaHQsCiAgTW9vbiwgVHJlbmRpbmdVcAp9IGZyb20gImx1Y2lkZS1yZWFjdCI7CmltcG9ydCB7IHVzZVRoZW1lIH0gZnJvbSAiQC9jb250ZXh0cy9UaGVtZUNvbnRleHQiOwppbXBvcnQgeyB0b2FzdCB9IGZyb20gInNvbm5lciI7CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBQcm9maWxlKCkgewogIGNvbnN0IHsgdXNlciwgcHJvZmlsZTogZmlyZWJhc2VQcm9maWxlLCBpc0F1dGhlbnRpY2F0ZWQsIGxvYWRpbmcsIGxvZ291dCwgdXBkYXRlUHJvZmlsZSB9ID0gdXNlQXV0aCgpOwogIGNvbnN0IHsgdGhlbWUsIHRvZ2dsZVRoZW1lIH0gPSB1c2VUaGVtZSgpOwogIGNvbnN0IFssIG5hdmlnYXRlXSA9IHVzZUxvY2F0aW9uKCk7CgogIC8vIFJlZGlyZWNpb25hIHBhcmEgbG9naW4gc2UgbsOjbyBhdXRlbnRpY2FkbwogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAobG9hZGluZykgcmV0dXJuOwogICAgaWYgKCFpc0F1dGhlbnRpY2F0ZWQpIHsKICAgICAgbmF2aWdhdGUoIi9sb2dpbiIpOwogICAgfQogIH0sIFtpc0F1dGhlbnRpY2F0ZWQsIGxvYWRpbmcsIG5hdmlnYXRlXSk7CgogIGNvbnN0IGhhbmRsZUxvZ291dCA9IGFzeW5jICgpID0+IHsKICAgIHRyeSB7CiAgICAgIGF3YWl0IGxvZ291dCgpOwogICAgICB0b2FzdC5zdWNjZXNzKCJTZXNzw6NvIGVuY2VycmFkYSBjb20gc3VjZXNzbyEiKTsKICAgICAgbmF2aWdhdGUoIi9sb2dpbiIpOwogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgIGNvbnNvbGUuZXJyb3IoIkVycm8gYW8gZmF6ZXIgbG9nb3V0OiIsIGVycik7CiAgICAgIHdpbmRvdy5sb2NhdGlvbi5ocmVmID0gIi9sb2dpbiI7CiAgICB9CiAgfTsKCiAgY29uc3QgaGFuZGxlUmVzZXRPbmJvYXJkaW5nID0gYXN5bmMgKCkgPT4gewogICAgaWYgKGNvbmZpcm0oIkRlc2VqYSByZWluaWNpYXIgc2V1IGNhZGFzdHJvPyBJc3NvIHBlcm1pdGlyw6EgcXVlIHZvY8OqIHJlZmHDp2EgYSBhdmFsaWHDp8OjbyBmw61zaWNhLiIpKSB7CiAgICAgIHRyeSB7CiAgICAgICAgYXdhaXQgdXBkYXRlUHJvZmlsZSh7IG9uYm9hcmRpbmdDb21wbGV0ZWQ6IGZhbHNlIH0pOwogICAgICAgIHRvYXN0LnN1Y2Nlc3MoIkNhZGFzdHJvIHJlaW5pY2lhZG8hIFJlZGlyZWNpb25hbmRvLi4uIik7CiAgICAgICAgc2V0VGltZW91dCgoKSA9PiBuYXZpZ2F0ZSgiL3dlbGNvbWUiKSwgMTAwMCk7CiAgICAgIH0gY2F0Y2ggKGVycikgewogICAgICAgIHRvYXN0LmVycm9yKCJFcnJvIGFvIHJlaW5pY2lhciBjYWRhc3Ryby4iKTsKICAgICAgfQogICAgfQogIH07CgogIGlmIChsb2FkaW5nKSB7CiAgICByZXR1cm4gKAogICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLWgtc2NyZWVuIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGJnLWJhY2tncm91bmQiPgogICAgICAgIDxMb2FkZXIyIGNsYXNzTmFtZT0idy04IGgtOCBhbmltYXRlLXNwaW4gdGV4dC1vcmFuZ2UtNTAwIiAvPgogICAgICA8L2Rpdj4KICAgICk7CiAgfQoKICByZXR1cm4gKAogICAgPEFwcExheW91dD4KICAgICAgey8qIEhlYWRlciAqL30KICAgICAgPGRpdiBjbGFzc05hbWU9InB4LTUgcHQtOCBwYi00Ij4KICAgICAgICA8aDEgY2xhc3NOYW1lPSJ0ZXh0LTJ4bCBmb250LWJsYWNrIHRleHQtZm9yZWdyb3VuZCB0cmFja2luZy10aWdodCI+TUVVIFBFUkZJTDwvaDE+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+R2VyZW5jaWUgc2V1cyBkYWRvcyBlIGNvbnRhPC9wPgogICAgICA8L2Rpdj4KCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJweC01IHBiLTI0IHNwYWNlLXktNiI+CiAgICAgICAgey8qIFVzZXIgSW5mbyBDYXJkICovfQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1ibGFjayByb3VuZGVkLTN4bCBwLTYgdGV4dC13aGl0ZSBzaGFkb3cteGwgcmVsYXRpdmUgb3ZlcmZsb3ctaGlkZGVuIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZWxhdGl2ZSB6LTEwIGZsZXggaXRlbXMtY2VudGVyIGdhcC00Ij4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InctMTYgaC0xNiBiZy13aGl0ZS8xMCByb3VuZGVkLTJ4bCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBiYWNrZHJvcC1ibHVyLXNtIGJvcmRlciBib3JkZXItd2hpdGUvMTAiPgogICAgICAgICAgICAgIDxVc2VyIHNpemU9ezMyfSBjbGFzc05hbWU9InRleHQtb3JhbmdlLTQwMCIgLz4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJmb250LWJvbGQgdGV4dC1sZyBsZWFkaW5nLXRpZ2h0Ij57ZmlyZWJhc2VQcm9maWxlPy5uYW1lIHx8ICJBdGxldGEifTwvcD4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEgdGV4dC13aGl0ZS81MCB0ZXh0LXhzIG10LTEiPgogICAgICAgICAgICAgICAgPE1haWwgc2l6ZT17MTJ9IC8+CiAgICAgICAgICAgICAgICA8c3Bhbj57dXNlcj8uZW1haWx9PC9zcGFuPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImFic29sdXRlIC1yaWdodC00IC1ib3R0b20tNCBvcGFjaXR5LTEwIj4KICAgICAgICAgICAgPFVzZXIgc2l6ZT17MTIwfSAvPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CgogICAgICAgIHsvKiBTdGF0cyBHcmlkICovfQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy0yIGdhcC0zIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJiZy1jYXJkIHAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20iPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgbWItMiI+CiAgICAgICAgICAgICAgPFJ1bGVyIHNpemU9ezE0fSBjbGFzc05hbWU9InRleHQtZ3JheS00MDAiIC8+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LVsxMHB4XSBmb250LWJvbGQgdGV4dC1ncmF5LTQwMCB1cHBlcmNhc2UgdHJhY2tpbmctd2lkZXN0Ij5BbHR1cmE8L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQteGwgZm9udC1ibGFjayB0ZXh0LWZvcmVncm91bmQiPntmaXJlYmFzZVByb2ZpbGU/LmhlaWdodENtIHx8ICLigJQifSA8c3BhbiBjbGFzc05hbWU9InRleHQteHMgZm9udC1ub3JtYWwgdGV4dC1ncmF5LTQwMCI+Y208L3NwYW4+PC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYmctY2FyZCBwLTQgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIgc2hhZG93LXNtIj4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIG1iLTIiPgogICAgICAgICAgICAgIDxXZWlnaHQgc2l6ZT17MTR9IGNsYXNzTmFtZT0idGV4dC1ncmF5LTQwMCIgLz4KICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InRleHQtWzEwcHhdIGZvbnQtYm9sZCB0ZXh0LWdyYXktNDAwIHVwcGVyY2FzZSB0cmFja2luZy13aWRlc3QiPlBlc288L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQteGwgZm9udC1ibGFjayB0ZXh0LWZvcmVncm91bmQiPntmaXJlYmFzZVByb2ZpbGU/LndlaWdodEtnIHx8ICLigJQifSA8c3BhbiBjbGFzc05hbWU9InRleHQteHMgZm9udC1ub3JtYWwgdGV4dC1ncmF5LTQwMCI+a2c8L3NwYW4+PC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CgogICAgICAgIHsvKiBTZXR0aW5ncyBMaW5rcyAqL30KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYmctY2FyZCByb3VuZGVkLTN4bCBib3JkZXIgYm9yZGVyLWJvcmRlciBzaGFkb3ctc20gb3ZlcmZsb3ctaGlkZGVuIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwLTQgYm9yZGVyLWIgYm9yZGVyLWJvcmRlciI+CiAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9InRleHQtWzEwcHhdIGZvbnQtYm9sZCB0ZXh0LWdyYXktNDAwIHVwcGVyY2FzZSB0cmFja2luZy13aWRlc3QiPkNvbmZpZ3VyYcOnw7VlczwvaDI+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIAogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZSgiL2Rhc2hib2FyZCIpfQogICAgICAgICAgICBjbGFzc05hbWU9InctZnVsbCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcC00IGhvdmVyOmJnLWFjY2VudCB0cmFuc2l0aW9uLWNvbG9ycyIKICAgICAgICAgID4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0zIj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idy04IGgtOCByb3VuZGVkLXhsIGJnLW9yYW5nZS01MCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciI+CiAgICAgICAgICAgICAgICA8RHVtYmJlbGwgc2l6ZT17MTZ9IGNsYXNzTmFtZT0idGV4dC1vcmFuZ2UtNTAwIiAvPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0idGV4dC1zbSBmb250LWJvbGQgdGV4dC1mb3JlZ3JvdW5kIj5NZXUgVHJlaW5vPC9zcGFuPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPENoZXZyb25SaWdodCBzaXplPXsxOH0gY2xhc3NOYW1lPSJ0ZXh0LWdyYXktMzAwIiAvPgogICAgICAgICAgPC9idXR0b24+CgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBuYXZpZ2F0ZSgiL2V2b2x1Y2FvIil9CiAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBwLTQgaG92ZXI6YmctYWNjZW50IHRyYW5zaXRpb24tY29sb3JzIgogICAgICAgICAgPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMiPgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3LTggaC04IHJvdW5kZWQteGwgYmctZ3JlZW4tNTAgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIiPgogICAgICAgICAgICAgICAgPFRyZW5kaW5nVXAgc2l6ZT17MTZ9IGNsYXNzTmFtZT0idGV4dC1ncmVlbi02MDAiIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LWZvcmVncm91bmQiPk1pbmhhIEV2b2x1w6fDo288L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8Q2hldnJvblJpZ2h0IHNpemU9ezE4fSBjbGFzc05hbWU9InRleHQtZ3JheS0zMDAiIC8+CiAgICAgICAgICA8L2J1dHRvbj4KCiAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgIG9uQ2xpY2s9e3RvZ2dsZVRoZW1lfQogICAgICAgICAgICBjbGFzc05hbWU9InctZnVsbCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcC00IGhvdmVyOmJnLWFjY2VudCB0cmFuc2l0aW9uLWNvbG9ycyIKICAgICAgICAgID4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0zIj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0idy04IGgtOCByb3VuZGVkLXhsIGJnLWluZGlnby01MCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciI+CiAgICAgICAgICAgICAgICA8TW9vbiBzaXplPXsxNn0gY2xhc3NOYW1lPSJ0ZXh0LWluZGlnby01MDAiIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LWZvcmVncm91bmQiPk1vZG8gRXNjdXJvPC9zcGFuPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPXtgdy0xMSBoLTYgcm91bmRlZC1mdWxsIGZsZXggaXRlbXMtY2VudGVyIHB4LTEgdHJhbnNpdGlvbi1jb2xvcnMgJHt0aGVtZSA9PT0gImRhcmsiID8gImJnLXByaW1hcnkganVzdGlmeS1lbmQiIDogImJnLWdyYXktMjAwIGp1c3RpZnktc3RhcnQifWB9PgogICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT17YHctNCBoLTQgcm91bmRlZC1mdWxsICR7dGhlbWUgPT09ICJkYXJrIiA/ICJiZy1wcmltYXJ5LWZvcmVncm91bmQiIDogImJnLXdoaXRlIn0gc2hhZG93YH0gLz4KICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgPC9idXR0b24+CgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICBvbkNsaWNrPXtoYW5kbGVSZXNldE9uYm9hcmRpbmd9CiAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBwLTQgaG92ZXI6YmctYWNjZW50IHRyYW5zaXRpb24tY29sb3JzIgogICAgICAgICAgPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMiPgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3LTggaC04IHJvdW5kZWQteGwgYmctYmx1ZS01MCBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciI+CiAgICAgICAgICAgICAgICA8UmVmcmVzaEN3IHNpemU9ezE2fSBjbGFzc05hbWU9InRleHQtYmx1ZS01MDAiIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LWZvcmVncm91bmQiPlJlZmF6ZXIgQXZhbGlhw6fDo288L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8Q2hldnJvblJpZ2h0IHNpemU9ezE4fSBjbGFzc05hbWU9InRleHQtZ3JheS0zMDAiIC8+CiAgICAgICAgICA8L2J1dHRvbj4KCiAgICAgICAgICA8YnV0dG9uIAogICAgICAgICAgICBvbkNsaWNrPXtoYW5kbGVMb2dvdXR9CiAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBwLTQgaG92ZXI6YmctcmVkLTUwIHRyYW5zaXRpb24tY29sb3JzIGdyb3VwIgogICAgICAgICAgPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMiPgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ3LTggaC04IHJvdW5kZWQteGwgYmctcmVkLTUwIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdyb3VwLWhvdmVyOmJnLXJlZC0xMDAiPgogICAgICAgICAgICAgICAgPExvZ091dCBzaXplPXsxNn0gY2xhc3NOYW1lPSJ0ZXh0LXJlZC01MDAiIC8+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LXJlZC02MDAiPlNhaXIgZGEgQ29udGE8L3NwYW4+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8Q2hldnJvblJpZ2h0IHNpemU9ezE4fSBjbGFzc05hbWU9InRleHQtcmVkLTMwMCIgLz4KICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgIDwvZGl2PgoKICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtY2VudGVyIHRleHQtWzEwcHhdIHRleHQtZ3JheS00MDAgZm9udC1tZWRpdW0gdXBwZXJjYXNlIHRyYWNraW5nLXdpZGVzdCI+CiAgICAgICAgICBQcm9qZXRvIFZlcsOjbyB2Mi4wIOKAoiBGaXJlYmFzZSBBdXRoCiAgICAgICAgPC9wPgogICAgICA8L2Rpdj4KICAgIDwvQXBwTGF5b3V0PgogICk7Cn0K
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { useAuth } from "@/contexts/AuthContext";
+import AppLayout from "@/components/AppLayout";
+import {
+  User, LogOut, ChevronRight, Dumbbell,
+  Utensils, Target, Loader2, RefreshCw, Mail, Calendar, Ruler, Weight,
+  Moon, TrendingUp
+} from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { toast } from "sonner";
+
+export default function Profile() {
+  const { user, profile: firebaseProfile, isAuthenticated, loading, logout, updateProfile } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const [, navigate] = useLocation();
+
+  // Redireciona para login se não autenticado
+  useEffect(() => {
+    if (loading) return;
+    if (!isAuthenticated) {
+      navigate("/login");
+    }
+  }, [isAuthenticated, loading, navigate]);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success("Sessão encerrada com sucesso!");
+      navigate("/login");
+    } catch (err) {
+      console.error("Erro ao fazer logout:", err);
+      window.location.href = "/login";
+    }
+  };
+
+  const handleResetOnboarding = async () => {
+    if (confirm("Deseja reiniciar seu cadastro? Isso permitirá que você refaça a avaliação física.")) {
+      try {
+        await updateProfile({ onboardingCompleted: false });
+        toast.success("Cadastro reiniciado! Redirecionando...");
+        setTimeout(() => navigate("/welcome"), 1000);
+      } catch (err) {
+        toast.error("Erro ao reiniciar cadastro.");
+      }
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+      </div>
+    );
+  }
+
+  return (
+    <AppLayout>
+      {/* Header */}
+      <div className="px-5 pt-8 pb-4">
+        <h1 className="text-2xl font-black text-foreground tracking-tight">MEU PERFIL</h1>
+        <p className="text-sm text-muted-foreground">Gerencie seus dados e conta</p>
+      </div>
+
+      <div className="px-5 pb-24 space-y-6">
+        {/* User Info Card */}
+        <div className="bg-black rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+          <div className="relative z-10 flex items-center gap-4">
+            <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/10">
+              <User size={32} className="text-orange-400" />
+            </div>
+            <div>
+              <p className="font-bold text-lg leading-tight">{firebaseProfile?.name || "Atleta"}</p>
+              <div className="flex items-center gap-1 text-white/50 text-xs mt-1">
+                <Mail size={12} />
+                <span>{user?.email}</span>
+              </div>
+            </div>
+          </div>
+          <div className="absolute -right-4 -bottom-4 opacity-10">
+            <User size={120} />
+          </div>
+        </div>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Ruler size={14} className="text-gray-400" />
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Altura</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{firebaseProfile?.heightCm || "—"} <span className="text-xs font-normal text-gray-400">cm</span></p>
+          </div>
+          <div className="bg-card p-4 rounded-2xl border border-border shadow-sm">
+            <div className="flex items-center gap-2 mb-2">
+              <Weight size={14} className="text-gray-400" />
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Peso</span>
+            </div>
+            <p className="text-xl font-black text-foreground">{firebaseProfile?.weightKg || "—"} <span className="text-xs font-normal text-gray-400">kg</span></p>
+          </div>
+        </div>
+
+        {/* Settings Links */}
+        <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden">
+          <div className="p-4 border-b border-border">
+            <h2 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Configurações</h2>
+          </div>
+          
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="w-full flex items-center justify-between p-4 hover:bg-accent transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-orange-50 flex items-center justify-center">
+                <Dumbbell size={16} className="text-orange-500" />
+              </div>
+              <span className="text-sm font-bold text-foreground">Meu Treino</span>
+            </div>
+            <ChevronRight size={18} className="text-gray-300" />
+          </button>
+
+          <button
+            onClick={() => navigate("/evolucao")}
+            className="w-full flex items-center justify-between p-4 hover:bg-accent transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-green-50 flex items-center justify-center">
+                <TrendingUp size={16} className="text-green-600" />
+              </div>
+              <span className="text-sm font-bold text-foreground">Minha Evolução</span>
+            </div>
+            <ChevronRight size={18} className="text-gray-300" />
+          </button>
+
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center justify-between p-4 hover:bg-accent transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center">
+                <Moon size={16} className="text-indigo-500" />
+              </div>
+              <span className="text-sm font-bold text-foreground">Modo Escuro</span>
+            </div>
+            <span className={`w-11 h-6 rounded-full flex items-center px-1 transition-colors ${theme === "dark" ? "bg-primary justify-end" : "bg-gray-200 justify-start"}`}>
+              <span className={`w-4 h-4 rounded-full ${theme === "dark" ? "bg-primary-foreground" : "bg-white"} shadow`} />
+            </span>
+          </button>
+
+          <button
+            onClick={handleResetOnboarding}
+            className="w-full flex items-center justify-between p-4 hover:bg-accent transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center">
+                <RefreshCw size={16} className="text-blue-500" />
+              </div>
+              <span className="text-sm font-bold text-foreground">Refazer Avaliação</span>
+            </div>
+            <ChevronRight size={18} className="text-gray-300" />
+          </button>
+
+          <button 
+            onClick={handleLogout}
+            className="w-full flex items-center justify-between p-4 hover:bg-red-50 transition-colors group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-red-50 flex items-center justify-center group-hover:bg-red-100">
+                <LogOut size={16} className="text-red-500" />
+              </div>
+              <span className="text-sm font-bold text-red-600">Sair da Conta</span>
+            </div>
+            <ChevronRight size={18} className="text-red-300" />
+          </button>
+        </div>
+
+        <p className="text-center text-[10px] text-gray-400 font-medium uppercase tracking-widest">
+          Projeto Verão v2.0 • Firebase Auth
+        </p>
+      </div>
+    </AppLayout>
+  );
+}
