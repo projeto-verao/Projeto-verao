@@ -1,1 +1,137 @@
-Ly8g4pSA4pSA4pSAIENhcnTDo28gZGUgY29ucXVpc3RhIGNvbXBhcnRpbGjDoXZlbCDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKLy8gR2VyYSB1bWEgaW1hZ2VtICgxMDgww5cxMzUwKSBkbyB0cmVpbm8gY29uY2x1w61kbyB1c2FuZG8gQ2FudmFzLCBzZW0KLy8gZGVwZW5kw6puY2lhcyBleHRlcm5hcywgZSBjb21wYXJ0aWxoYSB2aWEgV2ViIFNoYXJlIEFQSSAoY29tIGFycXVpdm9zKQovLyBvdSBmYXogZG93bmxvYWQgY29tbyBmYWxsYmFjay4KCmV4cG9ydCBpbnRlcmZhY2UgV29ya291dENhcmREYXRhIHsKICB1c2VyTmFtZTogc3RyaW5nOwogIGRhdGU6IERhdGU7CiAgZHVyYXRpb25UZXh0OiBzdHJpbmc7CiAgcGVyY2VudENvbXBsZXRlZDogbnVtYmVyOwogIGV4ZXJjaXNlc0RvbmU6IG51bWJlcjsKICBleGVyY2lzZXNUb3RhbDogbnVtYmVyOwp9CgpmdW5jdGlvbiBtb3RpdmF0aW9uYWxMaW5lKHBlcmNlbnQ6IG51bWJlcik6IHN0cmluZyB7CiAgaWYgKHBlcmNlbnQgPj0gMTAwKSByZXR1cm4gIlRyZWlubyBjb21wbGV0by4gRGlzY2lwbGluYSDDqSB0dWRvLiI7CiAgaWYgKHBlcmNlbnQgPj0gNTEpIHJldHVybiAiTWFpcyBkYSBtZXRhZGUgZmVpdG8uIENvbnNpc3TDqm5jaWEgdmVuY2UuIjsKICByZXR1cm4gIlRvZG8gdHJlaW5vIGNvbnRhLiBBbWFuaMOjIHRlbSBtYWlzLiI7Cn0KCmZ1bmN0aW9uIGRyYXdDYXJkKGRhdGE6IFdvcmtvdXRDYXJkRGF0YSk6IEhUTUxDYW52YXNFbGVtZW50IHsKICBjb25zdCBXID0gMTA4MDsKICBjb25zdCBIID0gMTM1MDsKICBjb25zdCBjYW52YXMgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJjYW52YXMiKTsKICBjYW52YXMud2lkdGggPSBXOwogIGNhbnZhcy5oZWlnaHQgPSBIOwogIGNvbnN0IGN0eCA9IGNhbnZhcy5nZXRDb250ZXh0KCIyZCIpOwogIGlmICghY3R4KSB0aHJvdyBuZXcgRXJyb3IoIkNhbnZhcyBuw6NvIHN1cG9ydGFkbyBuZXN0ZSBkaXNwb3NpdGl2byIpOwoKICAvLyBGdW5kbyDigJQgZ3JhZGllbnRlIGVzY3VybwogIGNvbnN0IGJnID0gY3R4LmNyZWF0ZUxpbmVhckdyYWRpZW50KDAsIDAsIDAsIEgpOwogIGJnLmFkZENvbG9yU3RvcCgwLCAiIzEwMTAxNCIpOwogIGJnLmFkZENvbG9yU3RvcCgxLCAiIzFkMWQyNCIpOwogIGN0eC5maWxsU3R5bGUgPSBiZzsKICBjdHguZmlsbFJlY3QoMCwgMCwgVywgSCk7CgogIC8vIEJyaWxobyBkZWNvcmF0aXZvIGxhcmFuamEKICBjb25zdCBnbG93ID0gY3R4LmNyZWF0ZVJhZGlhbEdyYWRpZW50KFcgKiAwLjg1LCBIICogMC4xMiwgNDAsIFcgKiAwLjg1LCBIICogMC4xMiwgNTIwKTsKICBnbG93LmFkZENvbG9yU3RvcCgwLCAicmdiYSgyNDksIDExNSwgMjIsIDAuMzUpIik7CiAgZ2xvdy5hZGRDb2xvclN0b3AoMSwgInJnYmEoMjQ5LCAxMTUsIDIyLCAwKSIpOwogIGN0eC5maWxsU3R5bGUgPSBnbG93OwogIGN0eC5maWxsUmVjdCgwLCAwLCBXLCBIKTsKCiAgY29uc3QgY2VudGVyWCA9IFcgLyAyOwogIGN0eC50ZXh0QWxpZ24gPSAiY2VudGVyIjsKCiAgLy8gTWFyY2EKICBjdHguZmlsbFN0eWxlID0gIiNmOTczMTYiOwogIGN0eC5mb250ID0gIjcwMCA0MHB4IEFyaWFsLCBzYW5zLXNlcmlmIjsKICBjdHguZmlsbFRleHQoIlAgUiBPIEogRSBUIE8gICBWIEUgUiDDgyBPIiwgY2VudGVyWCwgMTUwKTsKCiAgLy8gVMOtdHVsbwogIGN0eC5maWxsU3R5bGUgPSAiI2ZmZmZmZiI7CiAgY3R4LmZvbnQgPSAiOTAwIDkycHggQXJpYWwsIHNhbnMtc2VyaWYiOwogIGN0eC5maWxsVGV4dCgiVFJFSU5PIiwgY2VudGVyWCwgMzMwKTsKICBjdHguZmlsbFRleHQoIkNPTkNMVcONRE8hIiwgY2VudGVyWCwgNDQwKTsKCiAgLy8gUGVyY2VudHVhbCBlbSBkZXN0YXF1ZQogIGN0eC5maWxsU3R5bGUgPSAiI2Y5NzMxNiI7CiAgY3R4LmZvbnQgPSAiOTAwIDIxMHB4IEFyaWFsLCBzYW5zLXNlcmlmIjsKICBjdHguZmlsbFRleHQoYCR7ZGF0YS5wZXJjZW50Q29tcGxldGVkfSVgLCBjZW50ZXJYLCA3MDApOwoKICBjdHguZmlsbFN0eWxlID0gInJnYmEoMjU1LDI1NSwyNTUsMC42NSkiOwogIGN0eC5mb250ID0gIjYwMCAzNHB4IEFyaWFsLCBzYW5zLXNlcmlmIjsKICBjdHguZmlsbFRleHQoImRvIHRyZWlubyBkZSBob2plIiwgY2VudGVyWCwgNzYwKTsKCiAgLy8gRXN0YXTDrXN0aWNhcwogIGNvbnN0IHN0YXRzOiBbc3RyaW5nLCBzdHJpbmddW10gPSBbCiAgICBbIlRFTVBPIiwgZGF0YS5kdXJhdGlvblRleHRdLAogICAgWyJFWEVSQ8ONQ0lPUyIsIGAke2RhdGEuZXhlcmNpc2VzRG9uZX0vJHtkYXRhLmV4ZXJjaXNlc1RvdGFsfWBdLAogICAgWwogICAgICAiREFUQSIsCiAgICAgIGRhdGEuZGF0ZS50b0xvY2FsZURhdGVTdHJpbmcoInB0LUJSIiwgeyBkYXk6ICIyLWRpZ2l0IiwgbW9udGg6ICIyLWRpZ2l0IiB9KSwKICAgIF0sCiAgXTsKICBjb25zdCBjb2xXID0gVyAvIDM7CiAgc3RhdHMuZm9yRWFjaCgoW2xhYmVsLCB2YWx1ZV0sIGkpID0+IHsKICAgIGNvbnN0IHggPSBjb2xXICogaSArIGNvbFcgLyAyOwogICAgY3R4LmZpbGxTdHlsZSA9ICIjZmZmZmZmIjsKICAgIGN0eC5mb250ID0gIjgwMCA1MnB4IEFyaWFsLCBzYW5zLXNlcmlmIjsKICAgIGN0eC5maWxsVGV4dCh2YWx1ZSwgeCwgOTIwKTsKICAgIGN0eC5maWxsU3R5bGUgPSAicmdiYSgyNTUsMjU1LDI1NSwwLjU1KSI7CiAgICBjdHguZm9udCA9ICI3MDAgMjZweCBBcmlhbCwgc2Fucy1zZXJpZiI7CiAgICBjdHguZmlsbFRleHQobGFiZWwsIHgsIDk3MCk7CiAgfSk7CgogIC8vIExpbmhhIG1vdGl2YWNpb25hbAogIGN0eC5maWxsU3R5bGUgPSAiI2ZmZmZmZiI7CiAgY3R4LmZvbnQgPSAiaXRhbGljIDYwMCA0MHB4IEFyaWFsLCBzYW5zLXNlcmlmIjsKICBjdHguZmlsbFRleHQoYCIke21vdGl2YXRpb25hbExpbmUoZGF0YS5wZXJjZW50Q29tcGxldGVkKX0iYCwgY2VudGVyWCwgMTEwMCk7CgogIC8vIFJvZGFww6kKICBjdHguZmlsbFN0eWxlID0gInJnYmEoMjU1LDI1NSwyNTUsMC41KSI7CiAgY3R4LmZvbnQgPSAiNjAwIDMwcHggQXJpYWwsIHNhbnMtc2VyaWYiOwogIGNvbnN0IGZpcnN0TmFtZSA9IGRhdGEudXNlck5hbWUuc3BsaXQoIiAiKVswXSB8fCAiQXRsZXRhIjsKICBjdHguZmlsbFRleHQoCiAgICBgJHtmaXJzdE5hbWV9IOKAoiAke2RhdGEuZGF0ZS50b0xvY2FsZURhdGVTdHJpbmcoInB0LUJSIiwgeyB3ZWVrZGF5OiAibG9uZyIsIGRheTogIm51bWVyaWMiLCBtb250aDogImxvbmciIH0pfWAsCiAgICBjZW50ZXJYLAogICAgMTI0MAogICk7CgogIHJldHVybiBjYW52YXM7Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzaGFyZVdvcmtvdXRDYXJkKAogIGRhdGE6IFdvcmtvdXRDYXJkRGF0YQopOiBQcm9taXNlPCJzaGFyZWQiIHwgImRvd25sb2FkZWQiPiB7CiAgY29uc3QgY2FudmFzID0gZHJhd0NhcmQoZGF0YSk7CiAgY29uc3QgYmxvYiA9IGF3YWl0IG5ldyBQcm9taXNlPEJsb2IgfCBudWxsPigocmVzb2x2ZSkgPT4KICAgIGNhbnZhcy50b0Jsb2IocmVzb2x2ZSwgImltYWdlL3BuZyIpCiAgKTsKICBpZiAoIWJsb2IpIHRocm93IG5ldyBFcnJvcigiTsOjbyBmb2kgcG9zc8OtdmVsIGdlcmFyIGEgaW1hZ2VtIik7CgogIGNvbnN0IGZpbGUgPSBuZXcgRmlsZShbYmxvYl0sICJwcm9qZXRvLXZlcmFvLXRyZWluby5wbmciLCB7IHR5cGU6ICJpbWFnZS9wbmciIH0pOwoKICBjb25zdCBuYXYgPSBuYXZpZ2F0b3IgYXMgTmF2aWdhdG9yICYgewogICAgY2FuU2hhcmU/OiAoZGF0YTogeyBmaWxlczogRmlsZVtdIH0pID0+IGJvb2xlYW47CiAgfTsKICBpZiAobmF2LmNhblNoYXJlICYmIG5hdi5jYW5TaGFyZSh7IGZpbGVzOiBbZmlsZV0gfSkgJiYgbmF2aWdhdG9yLnNoYXJlKSB7CiAgICBhd2FpdCBuYXZpZ2F0b3Iuc2hhcmUoewogICAgICBmaWxlczogW2ZpbGVdLAogICAgICB0aXRsZTogIlRyZWlubyBjb25jbHXDrWRvIOKAlCBQcm9qZXRvIFZlcsOjbyIsCiAgICAgIHRleHQ6ICJUcmVpbm8gZGUgaG9qZSBjb25jbHXDrWRvISDwn5KqICNQcm9qZXRvVmVyw6NvIiwKICAgIH0pOwogICAgcmV0dXJuICJzaGFyZWQiOwogIH0KCiAgY29uc3QgdXJsID0gVVJMLmNyZWF0ZU9iamVjdFVSTChibG9iKTsKICBjb25zdCBhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOwogIGEuaHJlZiA9IHVybDsKICBhLmRvd25sb2FkID0gInByb2pldG8tdmVyYW8tdHJlaW5vLnBuZyI7CiAgZG9jdW1lbnQuYm9keS5hcHBlbmRDaGlsZChhKTsKICBhLmNsaWNrKCk7CiAgYS5yZW1vdmUoKTsKICBzZXRUaW1lb3V0KCgpID0+IFVSTC5yZXZva2VPYmplY3RVUkwodXJsKSwgNTAwMCk7CiAgcmV0dXJuICJkb3dubG9hZGVkIjsKfQo=
+// ─── Cartão de conquista compartilhável ─────────────────────────────────────
+// Gera uma imagem (1080×1350) do treino concluído usando Canvas, sem
+// dependências externas, e compartilha via Web Share API (com arquivos)
+// ou faz download como fallback.
+
+export interface WorkoutCardData {
+  userName: string;
+  date: Date;
+  durationText: string;
+  percentCompleted: number;
+  exercisesDone: number;
+  exercisesTotal: number;
+}
+
+function motivationalLine(percent: number): string {
+  if (percent >= 100) return "Treino completo. Disciplina é tudo.";
+  if (percent >= 51) return "Mais da metade feito. Consistência vence.";
+  return "Todo treino conta. Amanhã tem mais.";
+}
+
+function drawCard(data: WorkoutCardData): HTMLCanvasElement {
+  const W = 1080;
+  const H = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas não suportado neste dispositivo");
+
+  // Fundo — gradiente escuro
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#101014");
+  bg.addColorStop(1, "#1d1d24");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Brilho decorativo laranja
+  const glow = ctx.createRadialGradient(W * 0.85, H * 0.12, 40, W * 0.85, H * 0.12, 520);
+  glow.addColorStop(0, "rgba(249, 115, 22, 0.35)");
+  glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  const centerX = W / 2;
+  ctx.textAlign = "center";
+
+  // Marca
+  ctx.fillStyle = "#f97316";
+  ctx.font = "700 40px Arial, sans-serif";
+  ctx.fillText("P R O J E T O   V E R Ã O", centerX, 150);
+
+  // Título
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 92px Arial, sans-serif";
+  ctx.fillText("TREINO", centerX, 330);
+  ctx.fillText("CONCLUÍDO!", centerX, 440);
+
+  // Percentual em destaque
+  ctx.fillStyle = "#f97316";
+  ctx.font = "900 210px Arial, sans-serif";
+  ctx.fillText(`${data.percentCompleted}%`, centerX, 700);
+
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.font = "600 34px Arial, sans-serif";
+  ctx.fillText("do treino de hoje", centerX, 760);
+
+  // Estatísticas
+  const stats: [string, string][] = [
+    ["TEMPO", data.durationText],
+    ["EXERCÍCIOS", `${data.exercisesDone}/${data.exercisesTotal}`],
+    [
+      "DATA",
+      data.date.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }),
+    ],
+  ];
+  const colW = W / 3;
+  stats.forEach(([label, value], i) => {
+    const x = colW * i + colW / 2;
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 52px Arial, sans-serif";
+    ctx.fillText(value, x, 920);
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    ctx.font = "700 26px Arial, sans-serif";
+    ctx.fillText(label, x, 970);
+  });
+
+  // Linha motivacional
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "italic 600 40px Arial, sans-serif";
+  ctx.fillText(`"${motivationalLine(data.percentCompleted)}"`, centerX, 1100);
+
+  // Rodapé
+  ctx.fillStyle = "rgba(255,255,255,0.5)";
+  ctx.font = "600 30px Arial, sans-serif";
+  const firstName = data.userName.split(" ")[0] || "Atleta";
+  ctx.fillText(
+    `${firstName} • ${data.date.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}`,
+    centerX,
+    1240
+  );
+
+  return canvas;
+}
+
+export async function shareWorkoutCard(
+  data: WorkoutCardData
+): Promise<"shared" | "downloaded"> {
+  const canvas = drawCard(data);
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png")
+  );
+  if (!blob) throw new Error("Não foi possível gerar a imagem");
+
+  const file = new File([blob], "projeto-verao-treino.png", { type: "image/png" });
+
+  const nav = navigator as Navigator & {
+    canShare?: (data: { files: File[] }) => boolean;
+  };
+  if (nav.canShare && nav.canShare({ files: [file] }) && navigator.share) {
+    await navigator.share({
+      files: [file],
+      title: "Treino concluído — Projeto Verão",
+      text: "Treino de hoje concluído! 💪 #ProjetoVerão",
+    });
+    return "shared";
+  }
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "projeto-verao-treino.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  return "downloaded";
+}
