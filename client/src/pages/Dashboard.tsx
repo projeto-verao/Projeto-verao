@@ -1086,9 +1086,13 @@ export default function Dashboard() {
             <h1 className="text-2xl font-black tracking-tight text-gray-900">DASHBOARD</h1>
             <p className="text-sm text-gray-500 font-medium">Bem-vindo, {profile?.name || "Atleta"}! 👋</p>
           </div>
-          <div className="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-black shadow-sm">
+          <button
+            onClick={() => navigate("/goals")}
+            aria-label="Minhas metas"
+            className="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-black shadow-sm active:scale-95 transition-transform"
+          >
             <Target size={24} />
-          </div>
+          </button>
         </div>
 
         {/* Weekly Progress Card */}
