@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Sem "version" aqui: a versão do pnpm vem do campo packageManager
+      # do package.json (especificar nos dois lugares quebra o workflow).
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
