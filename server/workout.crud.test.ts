@@ -72,7 +72,7 @@ describe("Workout CRUD Operations", () => {
   let workoutId2: string;
 
   describe("3.1 Editar Treino", () => {
-    it("deve salvar primeira versão de treino", async () => {
+    it("deve salvar primeira versão de treino", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.1.1] Salvando primeira versão de treino...");
 
       const result = await firebaseDb.saveWorkoutToFirestore(TEST_USER_ID, MOCK_WORKOUT_V1);
@@ -82,9 +82,9 @@ describe("Workout CRUD Operations", () => {
       workoutId1 = result.data!.id;
 
       console.log(`[Test 3.1.1] ✅ Treino v1 salvo com ID: ${workoutId1}`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve salvar versão editada de treino", async () => {
+    it("deve salvar versão editada de treino", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.1.2] Salvando versão editada de treino...");
 
       const result = await firebaseDb.saveWorkoutToFirestore(TEST_USER_ID, MOCK_WORKOUT_V2);
@@ -98,9 +98,9 @@ describe("Workout CRUD Operations", () => {
 
       console.log(`[Test 3.1.2] ✅ Treino v2 salvo com ID: ${workoutId2}`);
       console.log(`[Test 3.1.2] IDs diferentes: ${workoutId1} ≠ ${workoutId2}`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve recuperar versão editada como ativa", async () => {
+    it("deve recuperar versão editada como ativa", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.1.3] Verificando que versão editada é a ativa...");
 
       const result = await firebaseDb.getActiveWorkoutFromFirestore(TEST_USER_ID);
@@ -113,9 +113,9 @@ describe("Workout CRUD Operations", () => {
       console.log(`[Test 3.1.3] ✅ Versão editada é a ativa`);
       console.log(`  - ID: ${result.data?.id}`);
       console.log(`  - Título: ${result.data?.title}`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve validar que conteúdo foi alterado", async () => {
+    it("deve validar que conteúdo foi alterado", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.1.4] Validando alteração de conteúdo...");
 
       const result = await firebaseDb.getActiveWorkoutFromFirestore(TEST_USER_ID);
@@ -131,11 +131,11 @@ describe("Workout CRUD Operations", () => {
       console.log(`[Test 3.1.4] ✅ Conteúdo foi alterado corretamente`);
       console.log(`  - Peso: ${content.days[0].exercises[0].weight}`);
       console.log(`  - Séries: ${content.days[0].exercises[0].sets}`);
-    }, { timeout: 30000 });
+    });
   });
 
   describe("3.2 Exclusão de Treino", () => {
-    it("deve simular exclusão marcando como inativo", async () => {
+    it("deve simular exclusão marcando como inativo", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.2.1] Simulando exclusão de treino...");
 
       // Nota: A exclusão real seria implementada no backend
@@ -151,9 +151,9 @@ describe("Workout CRUD Operations", () => {
 
       expect(result.success).toBe(true);
       console.log(`[Test 3.2.1] ✅ Treino marcado como inativo`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve validar que treino inativo não é retornado como ativo", async () => {
+    it("deve validar que treino inativo não é retornado como ativo", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.2.2] Verificando que treino inativo não é ativo...");
 
       // Gerar novo treino para ser o ativo
@@ -185,11 +185,11 @@ describe("Workout CRUD Operations", () => {
       expect(activeResult.data?.title).toBe("Treino v3 — Novo");
 
       console.log(`[Test 3.2.2] ✅ Novo treino é o ativo, anterior foi substituído`);
-    }, { timeout: 30000 });
+    });
   });
 
   describe("3.3 Histórico de Versões", () => {
-    it("deve salvar múltiplas versões de treino", async () => {
+    it("deve salvar múltiplas versões de treino", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.3.1] Salvando múltiplas versões...");
 
       const versions = [];
@@ -240,9 +240,9 @@ describe("Workout CRUD Operations", () => {
       versions.forEach((id, i) => {
         console.log(`  - Versão ${i + 1}: ${id}`);
       });
-    }, { timeout: 30000 });
+    });
 
-    it("deve validar estrutura de versão com metadata", async () => {
+    it("deve validar estrutura de versão com metadata", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.3.2] Validando estrutura de versão...");
 
       // Simular versão com metadata
@@ -270,11 +270,11 @@ describe("Workout CRUD Operations", () => {
       console.log(`[Test 3.3.2] ✅ Estrutura de versão validada`);
       console.log(`  - Versão: ${content.version}`);
       console.log(`  - Criado em: ${content.createdAt}`);
-    }, { timeout: 30000 });
+    });
   });
 
   describe("3.4 Restauração de Versão Anterior", () => {
-    it("deve restaurar versão anterior como ativa", async () => {
+    it("deve restaurar versão anterior como ativa", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.4.1] Restaurando versão anterior...");
 
       const userId = `test-user-restore-${Date.now()}`;
@@ -321,9 +321,9 @@ describe("Workout CRUD Operations", () => {
       console.log(`[Test 3.4.1] ✅ Versão anterior restaurada com sucesso`);
       console.log(`  - Versão restaurada: ${activeResult.data?.title}`);
       console.log(`  - Metadata: ${JSON.stringify(content)}`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve manter histórico de restaurações", async () => {
+    it("deve manter histórico de restaurações", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.4.2] Validando histórico de restaurações...");
 
       const userId = `test-user-restore-history-${Date.now()}`;
@@ -356,11 +356,11 @@ describe("Workout CRUD Operations", () => {
       restorations.forEach(r => {
         console.log(`  - V${r.version}: ${r.id} (${r.timestamp})`);
       });
-    }, { timeout: 30000 });
+    });
   });
 
   describe("3.5 Validações de Integridade", () => {
-    it("deve validar que edições não perdem dados", async () => {
+    it("deve validar que edições não perdem dados", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.5.1] Validando integridade de dados em edição...");
 
       const userId = `test-user-integrity-${Date.now()}`;
@@ -404,9 +404,9 @@ describe("Workout CRUD Operations", () => {
       expect(retrieved.days[0].exercises[0].notes).toBe("Nota importante");
 
       console.log(`[Test 3.5.1] ✅ Integridade de dados mantida`);
-    }, { timeout: 30000 });
+    });
 
-    it("deve validar que exclusão lógica funciona", async () => {
+    it("deve validar que exclusão lógica funciona", { timeout: 30000 }, async () => {
       console.log("\n[Test 3.5.2] Validando exclusão lógica...");
 
       const userId = `test-user-soft-delete-${Date.now()}`;
@@ -442,7 +442,7 @@ describe("Workout CRUD Operations", () => {
       console.log(`[Test 3.5.2] ✅ Exclusão lógica funcionando`);
       console.log(`  - Treino deletado: ${workoutId}`);
       console.log(`  - Treino ativo agora: ${activeResult.data?.id}`);
-    }, { timeout: 30000 });
+    });
   });
 });
 

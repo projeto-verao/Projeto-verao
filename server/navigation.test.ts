@@ -169,7 +169,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`  - Peso: ${profile.weightKg}kg`);
     });
 
-    it("deve validar que treino ativo é carregado", async () => {
+    it("deve validar que treino ativo é carregado", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.3.2] Validando carregamento de treino ativo...");
 
       // Simular treino ativo
@@ -210,7 +210,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`  - Título: ${getResult.data?.title}`);
     });
 
-    it("deve validar que histórico é carregado", async () => {
+    it("deve validar que histórico é carregado", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.3.3] Validando carregamento de histórico...");
 
       // Simular múltiplas versões
@@ -261,7 +261,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`[Test 4.4.1] ✅ Perfil carregado em ${duration}ms`);
     });
 
-    it("deve validar tempo de carregamento de treino", async () => {
+    it("deve validar tempo de carregamento de treino", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.4.2] Validando tempo de carregamento de treino...");
 
       const startTime = Date.now();
@@ -303,7 +303,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`  - Total: 70 exercícios`);
     });
 
-    it("deve validar tempo de busca de treino ativo", async () => {
+    it("deve validar tempo de busca de treino ativo", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.4.3] Validando tempo de busca de treino ativo...");
 
       const userId = `test-user-search-${Date.now()}`;
@@ -348,7 +348,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`  - Token: ${token.substring(0, 20)}...`);
     });
 
-    it("deve validar que estado de treino é sincronizado", async () => {
+    it("deve validar que estado de treino é sincronizado", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.5.2] Validando sincronização de estado de treino...");
 
       const userId = `test-user-sync-${Date.now()}`;
@@ -373,7 +373,7 @@ describe("Navigation and Secondary Features", () => {
       console.log(`  - Sincronizado: ${saveResult.data?.id === getResult.data?.id}`);
     });
 
-    it("deve validar que mudanças são refletidas em tempo real", async () => {
+    it("deve validar que mudanças são refletidas em tempo real", { timeout: 30000 }, async () => {
       console.log("\n[Test 4.5.3] Validando mudanças em tempo real...");
 
       const userId = `test-user-realtime-${Date.now()}`;
