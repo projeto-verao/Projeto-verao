@@ -6,7 +6,7 @@ import AppLayout from "@/components/AppLayout";
 import { geminiService } from "@/lib/gemini";
 import { firestoreService, dateHelpers, StoredWorkout, ExerciseLoadEntry, WorkoutCompletionEntry, ExerciseWeightEntry } from "@/hooks/useFirebaseFirestore";
 import {
-  Utensils, Target, RefreshCw, Loader2, ChevronRight, Timer, X, Sparkles, Activity, CheckCircle2, Play, Trophy, Info, Weight, AlertTriangle, TrendingDown, Award, AlertCircle, Home, Share2
+  Utensils, Target, RefreshCw, Loader2, ChevronRight, ChevronLeft, Maximize2, Minimize2, Timer, X, Sparkles, Activity, CheckCircle2, Play, Trophy, Info, Weight, AlertTriangle, TrendingDown, Award, AlertCircle, Home, Share2
 } from "lucide-react";
 import { shareWorkoutCard } from "@/lib/shareCard";
 import { toast } from "sonner";
@@ -77,6 +77,10 @@ export default function Dashboard() {
 
   // ── Estado do Modal de Vídeo ──────────────────────────────────────────────
   const [selectedVideoExercise, setSelectedVideoExercise] = useState<string | null>(null);
+
+  // ── Estado do Modo Foco (treino em tela cheia) ────────────────────────────
+  const [focusMode, setFocusMode] = useState(false);
+  const [focusIdx, setFocusIdx] = useState(0);
 
   // ── Estado do Treino em Casa ───────────────────────────────────────────────
   const [homeWorkoutDays, setHomeWorkoutDays] = useState<Record<number, import("@/hooks/useFirebaseFirestore").StoredExercise[]>>({});
@@ -735,6 +739,123 @@ export default function Dashboard() {
         </div>
       )}
 
+      {/* Modo Foco — treino em tela cheia */}
+      {focusMode && isTraining && selectedDay !== null && (() => {
+        const day = days.find(d => d.dayNumber === selectedDay);
+        if (!day) return null;
+        const exercises = getEffectiveExercises(day.dayNumber, day.exercises);
+        if (exercises.length === 0) return null;
+        const idx = Math.min(focusIdx, exercises.length - 1);
+        const ex = exercises[idx];
+        const doneSets = Array.from({ length: ex.sets }).filter((_, s) => completedSets[`${day.dayNumber}-${idx}-${s}`]).length;
+        const allDone = doneSets === ex.sets;
+        const doneExercises = exercises.filter((e, i) => Array.from({ length: e.sets }).every((_, s) => completedSets[`${day.dayNumber}-${i}-${s}`])).length;
+        const isLast = idx === exercises.length - 1;
+        return (
+          <div className="fixed inset-0 z-[80] bg-black text-white flex flex-col overflow-y-auto animate-in fade-in duration-300" style={{ paddingTop: restTimer ? 92 : 0, transition: 'padding-top 0.3s ease' }}>
+            <div className="flex items-center justify-between px-5 pt-6 pb-2 max-w-[480px] w-full mx-auto">
+              <div>
+                <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Dia {day.dayNumber} · {day.title}</p>
+                <p className="font-mono font-bold text-orange-500">
+                  {Math.floor(elapsedSeconds / 3600).toString().padStart(2, '0')}:{Math.floor((elapsedSeconds % 3600) / 60).toString().padStart(2, '0')}:{(elapsedSeconds % 60).toString().padStart(2, '0')}
+                </p>
+              </div>
+              <button onClick={() => setFocusMode(false)} className="flex items-center gap-2 bg-white/10 px-4 py-2.5 rounded-2xl text-[11px] font-black uppercase tracking-widest active:scale-95 transition-all">
+                <Minimize2 size={14} /> Sair
+              </button>
+            </div>
+
+            <div className="px-5 max-w-[480px] w-full mx-auto">
+              <div className="flex justify-between text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2">
+                <span>Exercício {idx + 1} de {exercises.length}</span>
+                <span>{doneExercises}/{exercises.length} concluídos</span>
+              </div>
+              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                <div className="h-full bg-orange-500 rounded-full transition-all duration-500" style={{ width: `${(doneExercises / exercises.length) * 100}%` }} />
+              </div>
+            </div>
+
+            <div className="flex-1 px-5 py-6 max-w-[480px] w-full mx-auto flex flex-col">
+              <h2 className="text-3xl font-black uppercase leading-tight mb-2">{ex.name}</h2>
+              <p className="text-sm text-white/50 font-bold uppercase tracking-widest mb-1">{ex.reps} reps · {ex.rest} de descanso</p>
+              {ex.notes && <p className="text-sm text-white/60 italic mb-2">{ex.notes}</p>}
+
+              <button onClick={() => setSelectedVideoExercise(ex.name)} className="self-start flex items-center gap-2 text-[11px] font-black text-orange-400 uppercase tracking-widest bg-orange-500/10 px-4 py-2 rounded-full mb-6">
+                <Play size={12} fill="currentColor" /> Como fazer
+              </button>
+
+              <div className="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/10 mb-6">
+                <div className="w-9 h-9 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400">
+                  <Weight size={18} />
+                </div>
+                <div className="flex-1">
+                  <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-0.5">Carga utilizada</p>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      placeholder="0"
+                      value={exerciseLoads[ex.name.toLowerCase()] || ""}
+                      onChange={(e) => setExerciseLoads(prev => ({ ...prev, [ex.name.toLowerCase()]: e.target.value }))}
+                      onBlur={(e) => {
+                        const val = parseFloat(e.target.value);
+                        if (user && !isNaN(val) && val > 0) {
+                          firestoreService.saveExerciseWeight(user.uid, ex.name, val);
+                        }
+                      }}
+                      className="bg-transparent border-none p-0 text-lg font-black text-white focus:ring-0 w-20 placeholder:text-white/25"
+                    />
+                    <span className="text-sm font-bold text-white/40">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest mb-3">Séries — toque para concluir</p>
+              <div className="flex flex-wrap gap-3 mb-4">
+                {Array.from({ length: ex.sets }).map((_, sIdx) => {
+                  const isDone = completedSets[`${day.dayNumber}-${idx}-${sIdx}`];
+                  return (
+                    <button
+                      key={sIdx}
+                      onClick={() => toggleSet(day.dayNumber, idx, sIdx, ex.rest)}
+                      className={`w-14 h-14 rounded-2xl border-2 flex items-center justify-center text-base font-black transition-all ${isDone ? "bg-green-500 border-green-500 text-white shadow-lg shadow-green-500/25" : "bg-white/5 border-white/15 text-white/50 active:scale-95"}`}
+                    >
+                      {isDone ? "✓" : sIdx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+              {!allDone && (
+                <button onClick={() => handleMarkAllSetsOfExercise(day.dayNumber, idx, ex.sets)} className="self-start text-[11px] font-black uppercase tracking-widest text-white/50 underline underline-offset-4 mb-4">
+                  Marcar todas as séries
+                </button>
+              )}
+
+              {restTimer && (
+                <div className="mt-auto bg-white/5 border border-white/10 rounded-3xl p-5 text-center">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-1">Descanso</p>
+                  <p className="text-5xl font-mono font-black text-orange-500">{Math.floor(restTimer.seconds / 60)}:{(restTimer.seconds % 60).toString().padStart(2, '0')}</p>
+                </div>
+              )}
+            </div>
+
+            <div className="px-5 pb-8 max-w-[480px] w-full mx-auto flex gap-3">
+              <button onClick={() => setFocusIdx(Math.max(0, idx - 1))} disabled={idx === 0} className="flex-1 bg-white/10 py-4 rounded-3xl font-black uppercase tracking-widest text-sm disabled:opacity-30 active:scale-95 transition-all flex items-center justify-center gap-1">
+                <ChevronLeft size={18} /> Anterior
+              </button>
+              {isLast ? (
+                <button onClick={() => { setFocusMode(false); handleCompleteDay(day.dayNumber); }} className="flex-[2] bg-green-500 text-white py-4 rounded-3xl font-black uppercase tracking-widest text-sm active:scale-95 transition-all flex items-center justify-center gap-2">
+                  <CheckCircle2 size={18} /> Concluir treino
+                </button>
+              ) : (
+                <button onClick={() => setFocusIdx(Math.min(exercises.length - 1, idx + 1))} className={`flex-[2] py-4 rounded-3xl font-black uppercase tracking-widest text-sm active:scale-95 transition-all flex items-center justify-center gap-1 ${allDone ? "bg-orange-500 text-white animate-pulse" : "bg-white text-black"}`}>
+                  Próximo <ChevronRight size={18} />
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Video Modal Overlay */}
       {selectedVideoExercise && user && (
         <VideoModal 
@@ -1123,6 +1244,18 @@ export default function Dashboard() {
                             </p>
                           </div>
                         </div>
+                        <button
+                          onClick={() => {
+                            const exs = getEffectiveExercises(day.dayNumber, day.exercises);
+                            const firstPending = exs.findIndex((e, i) => !Array.from({ length: e.sets }).every((_, s) => completedSets[`${day.dayNumber}-${i}-${s}`]));
+                            setFocusIdx(firstPending === -1 ? 0 : firstPending);
+                            setFocusMode(true);
+                          }}
+                          className="flex items-center gap-2 bg-black text-white px-4 py-2.5 rounded-2xl text-[11px] font-black uppercase tracking-widest active:scale-95 transition-all shrink-0"
+                        >
+                          <Maximize2 size={14} />
+                          Tela cheia
+                        </button>
                       </div>
                     )}
 
