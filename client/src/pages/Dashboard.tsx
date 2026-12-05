@@ -978,7 +978,19 @@ export default function Dashboard() {
                 <h3 className="text-xs font-bold text-white/50 uppercase tracking-widest mb-1">Progresso Semanal</h3>
                 <p className="text-2xl font-black">{userWeekNumber === 1 && weekCompleted === 0 ? "SEMANA 1" : `SEMANA ${userWeekNumber}`}</p>
               </div>
-              <span className="text-orange-500 font-black text-xl">{completedDaysSet.size}/{days.length}</span>
+              <div className="relative w-16 h-16 shrink-0" role="img" aria-label={`Progresso da semana: ${completedDaysSet.size} de ${days.length} treinos`}>
+                <svg viewBox="0 0 64 64" className="w-16 h-16 -rotate-90">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="6" />
+                  <circle
+                    cx="32" cy="32" r="26" fill="none"
+                    stroke="#f97316" strokeWidth="6" strokeLinecap="round"
+                    strokeDasharray={2 * Math.PI * 26}
+                    strokeDashoffset={2 * Math.PI * 26 * (1 - (days.length ? completedDaysSet.size / days.length : 0))}
+                    style={{ transition: 'stroke-dashoffset 0.8s ease' }}
+                  />
+                </svg>
+                <span className="absolute inset-0 flex items-center justify-center text-sm font-black text-white">{completedDaysSet.size}/{days.length}</span>
+              </div>
             </div>
 
             {/* Sequência compacta A-B-C-... com indicadores ✓/○ — suporta qualquer número de dias */}
