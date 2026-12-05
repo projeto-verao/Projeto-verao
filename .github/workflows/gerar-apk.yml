@@ -34,6 +34,26 @@ jobs:
           VITE_CLOUDINARY_UPLOAD_PRESET: ${{ secrets.VITE_CLOUDINARY_UPLOAD_PRESET }}
         run: pnpm build
 
+      - name: Gerar o ícone do app
+        run: |
+          IMG="$(command -v magick || command -v convert)"
+          ICON=client/public/icons/icon-512x512.png
+          RES=android/app/src/main/res
+          # Ícone legado (Android < 8): quadrado e redondo por densidade
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            "$IMG" "$ICON" -resize ${2}x${2} "$RES/mipmap-$1/ic_launcher.png"
+            "$IMG" "$ICON" -resize ${2}x${2} "$RES/mipmap-$1/ic_launcher_round.png"
+          done
+          # Ícone adaptativo (Android 8+): arte a 80% sobre fundo branco
+          # (a cor de fundo do ícone adaptativo já é branca no projeto),
+          # para a máscara do sistema não cortar o desenho.
+          for spec in "mdpi 108" "hdpi 162" "xhdpi 216" "xxhdpi 324" "xxxhdpi 432"; do
+            set -- $spec
+            INNER=$(( $2 * 80 / 100 ))
+            "$IMG" -size ${2}x${2} xc:white "$ICON" -resize ${INNER}x${INNER} -gravity center -composite "$RES/mipmap-$1/ic_launcher_foreground.png"
+          done
+
       - name: Sincronizar o Capacitor
         run: npx cap sync android
 
