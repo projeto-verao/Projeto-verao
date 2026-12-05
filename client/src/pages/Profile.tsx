@@ -5,9 +5,10 @@ import AppLayout from "@/components/AppLayout";
 import {
   User, LogOut, ChevronRight, Dumbbell,
   Utensils, Target, Loader2, RefreshCw, Mail, Calendar, Ruler, Weight,
-  Moon, TrendingUp
+  Moon, TrendingUp, Download
 } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { firestoreService } from "@/hooks/useFirebaseFirestore";
 import { toast } from "sonner";
 
 export default function Profile() {
@@ -31,6 +32,67 @@ export default function Profile() {
     } catch (err) {
       console.error("Erro ao fazer logout:", err);
       window.location.href = "/login";
+    }
+  };
+
+  const [exporting, setExporting] = useState(false);
+
+  // Exporta todos os dados do usuário num arquivo JSON (backup / LGPD)
+  const handleExportData = async () => {
+    if (!user || exporting) return;
+    setExporting(true);
+    try {
+      const [goals, workouts, completions, progress, weights, reminders, water, meals, chat] = await Promise.all([
+        firestoreService.getGoals(user.uid),
+        firestoreService.listWorkouts(user.uid),
+        firestoreService.getCompletionHistory(user.uid, 365),
+        firestoreService.getBodyProgressHistory(user.uid, 365),
+        firestoreService.getExerciseWeights(user.uid),
+        firestoreService.getReminderConfigs(user.uid),
+        firestoreService.getWaterHistory(user.uid, 30),
+        firestoreService.getLast7DaysMeals(user.uid),
+        firestoreService.getChatHistory(user.uid, 200),
+      ]);
+      const data = {
+        exportadoEm: new Date().toISOString(),
+        conta: { uid: user.uid, email: user.email, perfil: firebaseProfile },
+        metas: goals,
+        treinos: workouts,
+        conclusoes: completions,
+        progressoCorporal: progress,
+        cargasPorExercicio: weights,
+        lembretes: reminders,
+        aguaUltimos30Dias: water,
+        refeicoesUltimos7Dias: meals,
+        conversaComIA: chat,
+      };
+      // Converte Timestamps do Firestore para datas legíveis (ISO)
+      const replacer = (_k: string, v: unknown) =>
+        v && typeof v === "object" && typeof (v as { toMillis?: unknown }).toMillis === "function"
+          ? new Date((v as { toMillis: () => number }).toMillis()).toISOString()
+          : v;
+      const blob = new Blob([JSON.stringify(data, replacer, 2)], { type: "application/json" });
+      const file = new File([blob], "projeto-verao-meus-dados.json", { type: "application/json" });
+      const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
+      if (nav.canShare && nav.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: "Meus dados — Projeto Verão" });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "projeto-verao-meus-dados.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      toast.success("Dados exportados!");
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") return; // usuário cancelou o compartilhamento
+      console.error("Erro ao exportar dados:", err);
+      toast.error("Não foi possível exportar agora. Tente de novo.");
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -156,6 +218,20 @@ export default function Profile() {
                 <RefreshCw size={16} className="text-blue-500" />
               </div>
               <span className="text-sm font-bold text-foreground">Refazer Avaliação</span>
+            </div>
+            <ChevronRight size={18} className="text-gray-300" />
+          </button>
+
+          <button
+            onClick={handleExportData}
+            disabled={exporting}
+            className="w-full flex items-center justify-between p-4 hover:bg-accent transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center">
+                {exporting ? <Loader2 size={16} className="text-purple-500 animate-spin" /> : <Download size={16} className="text-purple-500" />}
+              </div>
+              <span className="text-sm font-bold text-foreground">Exportar Meus Dados</span>
             </div>
             <ChevronRight size={18} className="text-gray-300" />
           </button>
