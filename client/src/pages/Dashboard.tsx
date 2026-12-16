@@ -46,6 +46,9 @@ export default function Dashboard() {
   const [exerciseLoads, setExerciseLoads] = useState<Record<string, string>>({});
   const [restTimer, setRestTimer] = useState<{ seconds: number; isActive: boolean } | null>(null);
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  // Só passa a salvar o progresso depois de restaurá-lo do localStorage,
+  // para o estado inicial vazio não apagar as séries já marcadas.
+  const workoutProgressRestoredRef = useRef(false);
 
   const [activeWorkout, setActiveWorkout] = useState<StoredWorkout | null>(null);
   const [workoutLoading, setWorkoutLoading] = useState(true);
@@ -330,9 +333,9 @@ export default function Dashboard() {
         initialLoads[entry.exerciseName.toLowerCase()] = entry.loadKg.toString();
       });
 
-      setExerciseLoads(initialLoads);
-
-      // Recuperar estado do cronômetro do localStorage
+      // Recuperar estado do cronômetro e do progresso do localStorage.
+      // As séries marcadas e as cargas digitadas precisam sobreviver à
+      // troca de aba (a tela desmonta) e ao fechamento do app.
       const savedStartTime = localStorage.getItem(`workout_start_${user.uid}`);
       const savedIsTraining = localStorage.getItem(`workout_active_${user.uid}`);
       const savedSelectedDay = localStorage.getItem(`workout_day_${user.uid}`);
@@ -343,7 +346,27 @@ export default function Dashboard() {
         setIsTraining(true);
         setElapsedSeconds(Math.floor((Date.now() - start) / 1000));
         if (savedSelectedDay) setSelectedDay(parseInt(savedSelectedDay));
+
+        try {
+          const savedSets = localStorage.getItem(`workout_completed_sets_${user.uid}`);
+          if (savedSets) setCompletedSets(JSON.parse(savedSets));
+          const savedLoads = localStorage.getItem(`workout_exercise_loads_${user.uid}`);
+          if (savedLoads) {
+            // Cargas digitadas no treino em andamento prevalecem sobre o histórico
+            setExerciseLoads({ ...initialLoads, ...JSON.parse(savedLoads) });
+          } else {
+            setExerciseLoads(initialLoads);
+          }
+        } catch {
+          setExerciseLoads(initialLoads);
+        }
+      } else {
+        // Sem treino ativo, qualquer progresso salvo é resíduo de treino antigo
+        localStorage.removeItem(`workout_completed_sets_${user.uid}`);
+        localStorage.removeItem(`workout_exercise_loads_${user.uid}`);
+        setExerciseLoads(initialLoads);
       }
+      workoutProgressRestoredRef.current = true;
     } catch (err) {
       console.error("Erro ao carregar dados:", err);
     } finally {
@@ -354,6 +377,18 @@ export default function Dashboard() {
   useEffect(() => {
     if (user) loadData();
   }, [user, loadData]);
+
+  // Salvar séries marcadas e cargas a cada mudança, junto do cronômetro,
+  // para voltar da outra aba (ou reabrir o app) sem perder o que já foi feito
+  useEffect(() => {
+    if (!user || !workoutProgressRestoredRef.current) return;
+    try {
+      localStorage.setItem(`workout_completed_sets_${user.uid}`, JSON.stringify(completedSets));
+      localStorage.setItem(`workout_exercise_loads_${user.uid}`, JSON.stringify(exerciseLoads));
+    } catch {
+      // localStorage indisponível: o treino segue funcionando em memória
+    }
+  }, [user, completedSets, exerciseLoads]);
 
   // Efeito para atualizar o cronômetro em tempo real
   useEffect(() => {
@@ -382,8 +417,10 @@ export default function Dashboard() {
     setWorkoutStartTime(now);
     setElapsedSeconds(0);
     setSelectedDay(dayNumber);
+    setCompletedSets({});
 
     // Persistir no localStorage
+    localStorage.setItem(`workout_completed_sets_${user.uid}`, "{}");
     localStorage.setItem(`workout_active_${user.uid}`, "true");
     localStorage.setItem(`workout_start_${user.uid}`, now.toString());
     localStorage.setItem(`workout_day_${user.uid}`, dayNumber.toString());
@@ -556,6 +593,8 @@ export default function Dashboard() {
       localStorage.removeItem(`workout_active_${user.uid}`);
       localStorage.removeItem(`workout_start_${user.uid}`);
       localStorage.removeItem(`workout_day_${user.uid}`);
+      localStorage.removeItem(`workout_completed_sets_${user.uid}`);
+      localStorage.removeItem(`workout_exercise_loads_${user.uid}`);
       setSelectedDay(null);
       setCompletedSets({});
       setRestTimer(null);
@@ -614,6 +653,8 @@ export default function Dashboard() {
       localStorage.removeItem(`workout_active_${user.uid}`);
       localStorage.removeItem(`workout_start_${user.uid}`);
       localStorage.removeItem(`workout_day_${user.uid}`);
+      localStorage.removeItem(`workout_completed_sets_${user.uid}`);
+      localStorage.removeItem(`workout_exercise_loads_${user.uid}`);
 
       // Fechar automaticamente a tela do treino e limpar estado
       setSelectedDay(null);
